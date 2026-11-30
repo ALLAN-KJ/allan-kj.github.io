@@ -114,7 +114,6 @@ const personJsonLd = {
   "@type": "Person",
   "@id": "https://allan-kj.github.io/#person",
   name: "Allan K J",
-  alternateName: "Allan K.J",
   url: "https://allan-kj.github.io/",
   image: "https://allan-kj.github.io/og-image.png",
   jobTitle: "Cybersecurity Student & Developer",

@@ -85,7 +85,7 @@ export default function Header() {
         className="fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between px-6 border-b border-primary/20 shadow-lg shadow-black/20 transition-colors"
       >
         <div className="text-sm font-semibold font-heading text-[#EDEDF2] tracking-[0.06em] uppercase hover:text-[#D9A15C] transition-colors">
-          Allan K.J
+          Allan K J
         </div>
 
         {/* Desktop Nav */}

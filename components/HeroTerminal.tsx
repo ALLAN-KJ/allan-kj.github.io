@@ -24,7 +24,7 @@ const COMMAND_DATA: Record<string, string> = {
   clear            Clear terminal
   help             Show this list`,
 
-  whoami: `ALLAN K. J (ID: URK25CS6018)
+  whoami: `ALLAN K J (ID: URK25CS6018)
 B.Tech CSE (Cybersecurity) @ Karunya Institute of Technology and Sciences
 Coimbatore, India | Expected May 2029 | CGPA: 7.06 / 10`,
 
