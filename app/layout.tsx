@@ -98,12 +98,16 @@ const websiteJsonLd = {
   },
 };
 
+const now = new Date();
+const kolkataDate = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
+const pad = (n: number) => String(n).padStart(2, "0");
+const buildDateModified = `${kolkataDate.getUTCFullYear()}-${pad(kolkataDate.getUTCMonth() + 1)}-${pad(kolkataDate.getUTCDate())}T${pad(kolkataDate.getUTCHours())}:${pad(kolkataDate.getUTCMinutes())}:${pad(kolkataDate.getUTCSeconds())}+05:30`;
+
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": "https://allan-kj.github.io/#profilepage",
-  dateCreated: "2026-08-19",
-  dateModified: "2026-11-28",
+  dateModified: buildDateModified,
   mainEntity: {
     "@id": "https://allan-kj.github.io/#person",
   },
