@@ -82,10 +82,15 @@ export default function HeroTerminal() {
   const terminalBodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-scroll to bottom whenever entries update
+  // Auto-scroll to bottom and only trap desktop wheel scroll when output overflows
   useEffect(() => {
-    if (terminalBodyRef.current) {
-      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
+    const el = terminalBodyRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+    if (el.scrollHeight > el.clientHeight) {
+      el.setAttribute("data-lenis-prevent-wheel", "");
+    } else {
+      el.removeAttribute("data-lenis-prevent-wheel");
     }
   }, [entries]);
 
@@ -232,8 +237,9 @@ export default function HeroTerminal() {
       {/* Body & Output Area */}
       <div
         ref={terminalBodyRef}
-        data-lenis-prevent
-        className="flex-1 p-4 sm:p-5 overflow-y-auto text-[#E5E7EB] space-y-3 text-left"
+        className={`flex-1 p-4 sm:p-5 text-[#E5E7EB] space-y-3 text-left touch-pan-y overscroll-y-auto! ${
+          entries.length > 0 ? "overflow-y-auto" : "overflow-y-hidden"
+        }`}
       >
         {/* Permanent Welcome Message */}
         <div className="whitespace-pre-wrap font-mono text-left">
