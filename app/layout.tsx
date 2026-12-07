@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
+import { FEATURED_PROJECTS } from "@/lib/aeo-data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,6 +28,9 @@ export const metadata: Metadata = {
   title: "Allan K J — Cybersecurity Student & Developer",
   description:
     "Portfolio of Allan K J, a second-year B.Tech CSE (Cybersecurity) student at Karunya. Full-stack projects, internships, certifications, and hackathons.",
+  alternates: {
+    canonical: "https://allan-kj.github.io/",
+  },
   authors: [{ name: "Allan K J", url: "https://allan-kj.github.io/" }],
   icons: {
     icon: [
@@ -83,18 +87,20 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const PERSON_ID = "https://allan-kj.github.io/#allan-kj";
+
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": "https://allan-kj.github.io/#website",
   name: "Allan K J",
-  alternateName: "Allan K.J",
+  alternateName: ["Allan K.J", "Allan K J Portfolio"],
   url: "https://allan-kj.github.io/",
   publisher: {
-    "@id": "https://allan-kj.github.io/#person",
+    "@id": PERSON_ID,
   },
   author: {
-    "@id": "https://allan-kj.github.io/#person",
+    "@id": PERSON_ID,
   },
 };
 
@@ -107,117 +113,176 @@ const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": "https://allan-kj.github.io/#profilepage",
+  url: "https://allan-kj.github.io/",
   dateModified: buildDateModified,
   mainEntity: {
-    "@id": "https://allan-kj.github.io/#person",
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: "Allan K J",
+    url: "https://allan-kj.github.io/",
+    image: "https://allan-kj.github.io/og-image.png",
+    email: "mailto:allan22kj@gmail.com",
+    jobTitle: "Cybersecurity Student & Developer",
+    description:
+      "Second-year B.Tech CSE (Cybersecurity) student at Karunya Institute of Technology and Sciences. Builds full-stack web apps and interactive 3D websites, with hands-on exposure to enterprise IT security and networking.",
+    disambiguatingDescription:
+      "Second-year B.Tech CSE (Cybersecurity) student at Karunya Institute of Technology and Sciences, building full-stack web applications.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Coimbatore",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
+    },
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "Karunya Institute of Technology and Sciences",
+      sameAs: "https://www.karunya.edu/",
+    },
+    worksFor: {
+      "@type": "Organization",
+      name: "ZF Group (ZF Friedrichshafen AG)",
+      sameAs: "https://www.zf.com/",
+    },
+    knowsAbout: [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "C",
+      "Java",
+      "HTML5 & CSS3",
+      "Next.js",
+      "React",
+      "Three.js",
+      "Tailwind CSS",
+      "GSAP",
+      "Lenis",
+      "Node.js",
+      "Cybersecurity",
+      "Network Security",
+      "IPsec VPN Architecture",
+      "Post-Quantum Cryptography",
+      "Full-Stack Web Development",
+      "Linux System Administration",
+      "Docker",
+      "Git",
+      "Groq API",
+      "IoT",
+    ],
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Google Cloud Certified — Generative AI Leader",
+        credentialCategory: "Professional Certification",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Google Cloud",
+        },
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Red Hat System Administration I (RH124 - RHA) - Ver. 10",
+        credentialCategory: "Certificate of Attendance",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Red Hat",
+        },
+        url: "https://www.credly.com/badges/d96a0650-ceea-430e-85cd-f56ea4f194a0",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Oracle Java Foundations (1Z0-811)",
+        credentialCategory: "Professional Credential",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Oracle",
+        },
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Artificial Intelligence Fundamentals",
+        credentialCategory: "Professional Credential",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "IBM SkillsBuild",
+        },
+        url: "https://www.credly.com/badges/49bc6703-d622-46a9-a8c5-1a1a95fdd993",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Introduction to IoT",
+        credentialCategory: "Student Credential",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "Cisco Networking Academy",
+        },
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Privacy and Security in Online Social Media",
+        credentialCategory: "NPTEL Elite Certification",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "NPTEL (IIIT Hyderabad / IIT Madras)",
+        },
+        url: "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS141S1084806030",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "EC-Council Cybersecurity Workshop",
+        credentialCategory: "Certificate of Participation",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "EC-Council",
+        },
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "AIORI-3 Workshop on Internet Measurements",
+        credentialCategory: "Certificate of Participation",
+        recognizedBy: {
+          "@type": "Organization",
+          name: "MeitY / NIXI & APNIC Foundation",
+        },
+      },
+    ],
+    sameAs: [
+      "https://github.com/ALLAN-KJ",
+      "https://linkedin.com/in/allan-k-j-21389838a",
+      "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS141S1084806030",
+      "https://www.credly.com/badges/d96a0650-ceea-430e-85cd-f56ea4f194a0",
+      "https://www.credly.com/badges/49bc6703-d622-46a9-a8c5-1a1a95fdd993",
+    ],
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": "https://allan-kj.github.io/",
+    },
   },
 };
 
-const personJsonLd = {
+const projectsItemListJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://allan-kj.github.io/#person",
-  name: "Allan K J",
-  url: "https://allan-kj.github.io/",
-  image: "https://allan-kj.github.io/og-image.png",
-  jobTitle: "Cybersecurity Student & Developer",
-  description:
-    "Second-year B.Tech CSE (Cybersecurity) student at Karunya Institute of Technology and Sciences. Builds full-stack web applications, with hands-on exposure to enterprise IT security and networking.",
-  disambiguatingDescription:
-    "Second-year B.Tech CSE (Cybersecurity) student at Karunya Institute of Technology and Sciences, building full-stack web applications.",
-  knowsAbout: [
-    "Cybersecurity",
-    "Network Security",
-    "IPsec VPN Architecture",
-    "Full-Stack Web Development",
-    "Next.js",
-    "TypeScript",
-    "GSAP Animation",
-    "Tailwind CSS",
-    "Linux System Administration",
-    "IoT Architectures",
-  ],
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Karunya Institute of Technology and Sciences",
-    sameAs: "https://www.karunya.edu/",
-  },
-  worksFor: {
-    "@type": "Organization",
-    name: "ZF Group (ZF Friedrichshafen AG)",
-    sameAs: "https://www.zf.com/",
-  },
-  hasCredential: [
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Google Cloud Certified — Generative AI Leader",
-      credentialCategory: "Professional Certification",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "Google Cloud",
+  "@type": "ItemList",
+  "@id": "https://allan-kj.github.io/#projects",
+  name: "Featured Projects",
+  itemListElement: FEATURED_PROJECTS.map((project, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: project.category.includes("IPsec Sentinel")
+        ? `IPsec Sentinel (${project.title})`
+        : project.title,
+      description: project.description,
+      url: project.link ?? project.github ?? "https://allan-kj.github.io/",
+      author: {
+        "@id": PERSON_ID,
       },
     },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Red Hat System Administration I (RH124)",
-      credentialCategory: "Certificate of Attendance",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "Red Hat",
-      },
-      url: "https://www.credly.com/badges/d96a0650-ceea-430e-85cd-f56ea4f194a0",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Oracle Java Foundations (1Z0-811)",
-      credentialCategory: "Professional Credential",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "Oracle",
-      },
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Artificial Intelligence Fundamentals",
-      credentialCategory: "Professional Credential",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "IBM SkillsBuild",
-      },
-      url: "https://www.credly.com/badges/49bc6703-d622-46a9-a8c5-1a1a95fdd993",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Introduction to IoT",
-      credentialCategory: "Student Credential",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "Cisco Networking Academy",
-      },
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Privacy and Security in Online Social Media",
-      credentialCategory: "NPTEL Elite Certification",
-      recognizedBy: {
-        "@type": "Organization",
-        name: "NPTEL (IIIT Hyderabad / IIT Madras)",
-      },
-      url: "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS141S1084806030",
-    },
-  ],
-  sameAs: [
-    "https://github.com/ALLAN-KJ",
-    "https://linkedin.com/in/allan-k-j-21389838a",
-    "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS141S1084806030",
-    "https://www.credly.com/badges/d96a0650-ceea-430e-85cd-f56ea4f194a0",
-    "https://www.credly.com/badges/49bc6703-d622-46a9-a8c5-1a1a95fdd993",
-  ],
-  mainEntityOfPage: {
-    "@type": "WebPage",
-    "@id": "https://allan-kj.github.io/",
-  },
+  })),
 };
+
+const serializeJsonLd = (data: unknown) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -226,20 +291,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${clashDisplay.variable} h-full antialiased font-sans`}
     >
       <head>
-        <link rel="canonical" href="https://allan-kj.github.io/" />
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
         <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(profilePageJsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectsItemListJsonLd) }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans overflow-x-hidden">

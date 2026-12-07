@@ -98,11 +98,11 @@ export default function Skills() {
   return (
     <section id="skills" ref={containerRef} className="py-48 w-full bg-[#0C0D12] border-t border-white/5 relative">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 
-          className="skills-heading spider-glitch text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 text-center tracking-[-0.05em] leading-[0.9]"
-          data-text="Skills."
-        >
-          Skills<span className="text-[#D9A15C]">.</span>
+        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 text-center tracking-[-0.05em] leading-[0.9]">
+          <span className="sr-only">Skills.</span>
+          <span aria-hidden="true" className="skills-heading spider-glitch" data-text="Skills.">
+            Skills<span className="text-[#D9A15C]">.</span>
+          </span>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">

@@ -5,12 +5,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import AnimatedButton from "../AnimatedButton";
+import { FEATURED_PROJECTS } from "@/lib/aeo-data";
 
 export default function Projects() {
   const containerRef = useRef<HTMLDivElement>(null);
   const pinWrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingRef = useRef<HTMLSpanElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -127,65 +128,7 @@ export default function Projects() {
     };
   }, []);
 
-  interface ProjectItem {
-    title: string;
-    category: string;
-    description: string;
-    tags?: string[];
-    github?: string;
-    link: string | null;
-    isCurrent?: boolean;
-    buttonText: string;
-  }
-
-  const projects: ProjectItem[] = [
-    {
-      title: "Personal Portfolio Website",
-      category: "Interactive Portfolio",
-      description:
-        "Personal portfolio with smooth momentum scrolling, dynamic typography, and an interactive command terminal emulator.",
-      github: "https://github.com/ALLAN-KJ/allan-kj.github.io",
-      link: null,
-      isCurrent: true,
-      buttonText: "Currently Viewing",
-    },
-    {
-      title: "Smart India Hackathon 2026",
-      category: "IPsec Sentinel • PS 26160",
-      description:
-        "AI-powered IPsec VPN analyzer with XGBoost risk classification and Merkle tree audit trails.",
-      github: "https://github.com/ALLAN-KJ/SIH-2026",
-      link: "https://sih-2026-frontend-eight.vercel.app",
-      buttonText: "View Live",
-    },
-    {
-      title: "Student LMS Platform",
-      category: "Full-Stack Web App",
-      description:
-        "Full-stack learning management platform with API integration, developed during a software engineering internship.",
-      github: "https://github.com/ALLAN-KJ/Quaro-internship",
-      link: "https://student-lms-vds8.onrender.com/",
-      buttonText: "View Live",
-    },
-    {
-      title: "GHOST",
-      category: "AI Voice Assistant",
-      description:
-        "Desktop AI voice assistant capable of automated messaging and voice-driven web navigation.",
-      github: "https://github.com/ALLAN-KJ/GHOST2",
-      link: null,
-      buttonText: "In Progress",
-    },
-    {
-      title: "Education-Themed 3D Website",
-      category: "Interactive 3D Web (In Progress)",
-      description:
-        "Interactive 3D educational web project featuring custom book geometry and animated page flipping.",
-      github: "https://github.com/ALLAN-KJ/BOOK",
-      link: null,
-      buttonText: "In Progress",
-    },
-  ];
+  const projects = FEATURED_PROJECTS;
 
   return (
     <section
@@ -195,14 +138,13 @@ export default function Projects() {
     >
       {/* 1. Giant Headline Section: At the top separately, exactly like yesterday */}
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-16 md:pt-40 md:pb-24 text-center md:text-left">
-        <h2
-          ref={headingRef}
-          aria-label="Selected Works."
-          className="projects-heading group text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9] cursor-pointer"
-        >
-          <span className="spider-glitch block" data-text="Selected">Selected </span>
-          <span className="spider-glitch block" data-text="Works.">
-            Works<span className="text-[#D9A15C]">.</span>
+        <h2 className="group text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9] cursor-pointer">
+          <span className="sr-only">Selected Works.</span>
+          <span ref={headingRef} aria-hidden="true" className="projects-heading block">
+            <span className="spider-glitch block" data-text="Selected">Selected </span>
+            <span className="spider-glitch block" data-text="Works.">
+              Works<span className="text-[#D9A15C]">.</span>
+            </span>
           </span>
         </h2>
         <p className="mt-6 text-xs md:text-sm text-[#9A9AA5] tracking-widest uppercase font-mono">

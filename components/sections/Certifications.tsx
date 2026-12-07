@@ -156,11 +156,11 @@ export default function Certifications() {
   return (
     <section id="certifications" ref={containerRef} className="py-32 w-full bg-[#0A0B0F] overflow-hidden relative border-t border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <h2 
-          className="certifications-heading spider-glitch text-[clamp(3rem,7.5vw,6rem)] md:text-[6.75rem] lg:text-[9rem] font-black font-heading text-[#EDEDF2] mb-20 text-center tracking-[-0.05em] leading-[0.9] whitespace-nowrap"
-          data-text="Certifications."
-        >
-          Certifications<span className="text-[#D9A15C]">.</span>
+        <h2 className="text-[clamp(2.4rem,9.2vw,10.25rem)] font-black font-heading text-[#EDEDF2] mb-20 text-center md:text-left tracking-[-0.05em] leading-[0.9] whitespace-nowrap">
+          <span className="sr-only">Certifications.</span>
+          <span aria-hidden="true" className="certifications-heading spider-glitch" data-text="Certifications.">
+            Certifications<span className="text-[#D9A15C]">.</span>
+          </span>
         </h2>
 
         {/* Accredited Certifications */}
@@ -193,7 +193,7 @@ export default function Certifications() {
 
               <div className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">
                 <p className="text-[#D9A15C] font-medium tracking-[0.12em] uppercase text-xs mb-3">
-                  {cert.issuer}
+                  {cert.issuer}{cert.date ? ` • ${cert.date}` : ""}
                 </p>
                 <h3 
                   className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-3 tracking-[-0.02em]"

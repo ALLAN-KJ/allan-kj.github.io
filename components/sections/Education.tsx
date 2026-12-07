@@ -114,7 +114,7 @@ export default function Education() {
       institution: "Karunya Institute of Technology and Sciences",
       degree: "B.Tech — Computer Science & Engineering",
       specialization: "Specialisation: Cybersecurity",
-      location: "Coimbatore, India",
+      location: "Coimbatore, India • Expected May 2029",
       cgpa: "CGPA: 7.06 / 10",
     },
   ];
@@ -122,11 +122,11 @@ export default function Education() {
   return (
     <section id="education" ref={containerRef} className="py-48 w-full bg-[#0C0D12] relative overflow-hidden border-t border-white/5">
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <h2 
-          className="education-heading spider-glitch text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 tracking-[-0.05em] leading-[0.9]"
-          data-text="Education."
-        >
-          Education<span className="text-[#D9A15C]">.</span>
+        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 tracking-[-0.05em] leading-[0.9]">
+          <span className="sr-only">Education.</span>
+          <span aria-hidden="true" className="education-heading spider-glitch" data-text="Education.">
+            Education<span className="text-[#D9A15C]">.</span>
+          </span>
         </h2>
 
         <div className="relative border-l-2 border-primary/20 ml-4 md:ml-12">

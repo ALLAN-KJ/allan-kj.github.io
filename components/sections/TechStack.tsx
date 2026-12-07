@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
@@ -8,18 +8,26 @@ import SplitType from "split-type";
 const techRow1 = ["Python", "C", "Java", "TypeScript", "JavaScript", "HTML5", "CSS3", "React", "Next.js", "Tailwind CSS"];
 const techRow2 = ["Docker", "Groq API", "Three.js", "GSAP", "Lenis", "Git", "VS Code", "Node.js", "Linux", "Antigravity"];
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getReducedMotionSnapshot = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
+const getReducedMotionServerSnapshot = () => false;
+
 export default function TechStack() {
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
   const containerRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const headingRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mediaQuery.matches);
-    const listener = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mediaQuery.addEventListener("change", listener);
 
     let headingSplit: SplitType | null = null;
     if (headingRef.current) {
@@ -46,7 +54,6 @@ export default function TechStack() {
     }
 
     return () => {
-      mediaQuery.removeEventListener("change", listener);
       headingSplit?.revert();
     };
   }, []);
@@ -54,12 +61,16 @@ export default function TechStack() {
   return (
     <section ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-hidden border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 mb-20 text-center md:text-left">
-        <h2 
-          ref={headingRef}
-          className="techstack-heading spider-glitch text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9]"
-          data-text="Tech Stack & Tools."
-        >
-          Tech Stack {"&"} Tools<span className="text-[#D9A15C]">.</span>
+        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9]">
+          <span className="sr-only">Tech Stack &amp; Tools.</span>
+          <span
+            ref={headingRef}
+            aria-hidden="true"
+            className="techstack-heading spider-glitch"
+            data-text="Tech Stack & Tools."
+          >
+            Tech Stack {"&"} Tools<span className="text-[#D9A15C]">.</span>
+          </span>
         </h2>
       </div>
 

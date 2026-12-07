@@ -136,11 +136,11 @@ export default function Experience() {
   return (
     <section id="experience" ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <h2 
-          className="experience-heading spider-glitch text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 tracking-[-0.05em] leading-[0.9]"
-          data-text="Experience."
-        >
-          Experience<span className="text-[#D9A15C]">.</span>
+        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 tracking-[-0.05em] leading-[0.9]">
+          <span className="sr-only">Experience.</span>
+          <span aria-hidden="true" className="experience-heading spider-glitch" data-text="Experience.">
+            Experience<span className="text-[#D9A15C]">.</span>
+          </span>
         </h2>
 
         <div className="relative border-l-2 border-primary/20 ml-4 md:ml-12">
