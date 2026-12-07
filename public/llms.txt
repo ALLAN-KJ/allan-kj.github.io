@@ -1,6 +1,12 @@
 # Allan K J — Cybersecurity Student & Developer
 
-> Allan K J is a second-year B.Tech Computer Science and Engineering (Cybersecurity) student at Karunya Institute of Technology and Sciences in Coimbatore, India (Expected May 2029, CGPA: 7.06 / 10), an enterprise IT Security & Networking Intern at ZF Group (ZF Friedrichshafen AG), and a full-stack, AI, and 3D web developer.
+Also known as: Allan K.J, Allan K. J, Allan KJ, ALLAN-KJ
+
+> Allan K J (Allan K.J) is a second-year B.Tech Computer Science and Engineering (CSE — Cybersecurity) undergraduate student at Karunya Institute of Technology and Sciences (Karunya University), Coimbatore, India (Expected May 2029, CGPA: 7.06 / 10), former IT Security & Networking Intern at ZF Group (ZF Friedrichshafen AG), and a full-stack, AI, and 3D web developer.
+
+## Education
+
+- **Karunya Institute of Technology and Sciences (Karunya University)** — *B.Tech Computer Science and Engineering (CSE — Cybersecurity)* | Coimbatore, Tamil Nadu, India | Expected May 2029 | CGPA: 7.06 / 10
 
 ## Featured Projects
 

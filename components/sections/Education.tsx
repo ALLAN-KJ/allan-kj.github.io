@@ -112,7 +112,7 @@ export default function Education() {
   const educationList = [
     {
       institution: "Karunya Institute of Technology and Sciences",
-      degree: "B.Tech — Computer Science & Engineering",
+      degree: "B.Tech — Computer Science and Engineering (CSE)",
       specialization: "Specialisation: Cybersecurity",
       location: "Coimbatore, India • Expected May 2029",
       cgpa: "CGPA: 7.06 / 10",

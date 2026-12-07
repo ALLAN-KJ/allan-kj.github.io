@@ -27,7 +27,20 @@ export const metadata: Metadata = {
   applicationName: "Allan K J",
   title: "Allan K J — Cybersecurity Student & Developer",
   description:
-    "Portfolio of Allan K J, a second-year B.Tech CSE (Cybersecurity) student at Karunya. Full-stack projects, internships, certifications, and hackathons.",
+    "Portfolio of Allan K J (Allan K.J), a B.Tech CSE (Cybersecurity) student in Computer Science and Engineering at Karunya Institute of Technology and Sciences (Karunya University). Projects, internships, and certifications.",
+  keywords: [
+    "Allan K J",
+    "Allan K.J",
+    "Allan K. J",
+    "Allan KJ",
+    "ALLAN-KJ",
+    "B.Tech CSE (Cybersecurity)",
+    "Computer Science and Engineering",
+    "Karunya Institute of Technology and Sciences",
+    "Karunya University",
+    "Cybersecurity Student",
+    "IPsec Sentinel",
+  ],
   alternates: {
     canonical: "https://allan-kj.github.io/",
   },
@@ -45,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Allan K J — Cybersecurity Student & Developer",
     description:
-      "Portfolio of Allan K J, a second-year B.Tech CSE (Cybersecurity) student at Karunya. Full-stack projects, internships, certifications, and hackathons.",
+      "Portfolio of Allan K J (Allan K.J), a B.Tech CSE (Cybersecurity) student in Computer Science and Engineering at Karunya Institute of Technology and Sciences (Karunya University). Projects, internships, and certifications.",
     url: "https://allan-kj.github.io/",
     siteName: "Allan K J",
     type: "website",
@@ -62,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Allan K J — Cybersecurity Student & Developer",
     description:
-      "Portfolio of Allan K J, a second-year B.Tech CSE (Cybersecurity) student at Karunya. Full-stack projects, internships, certifications, and hackathons.",
+      "Portfolio of Allan K J (Allan K.J), a B.Tech CSE (Cybersecurity) student in Computer Science and Engineering at Karunya Institute of Technology and Sciences (Karunya University). Projects, internships, and certifications.",
     images: ["https://allan-kj.github.io/og-image.png"],
   },
   robots: {
@@ -94,7 +107,7 @@ const websiteJsonLd = {
   "@type": "WebSite",
   "@id": "https://allan-kj.github.io/#website",
   name: "Allan K J",
-  alternateName: ["Allan K.J", "Allan K J Portfolio"],
+  alternateName: ["Allan K.J", "Allan K. J", "Allan KJ", "Allan K J Portfolio"],
   url: "https://allan-kj.github.io/",
   publisher: {
     "@id": PERSON_ID,
@@ -119,6 +132,7 @@ const profilePageJsonLd = {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Allan K J",
+    alternateName: ["Allan K.J", "Allan K. J", "Allan KJ", "ALLAN-KJ"],
     url: "https://allan-kj.github.io/",
     image: "https://allan-kj.github.io/og-image.png",
     email: "mailto:allan22kj@gmail.com",
@@ -126,7 +140,7 @@ const profilePageJsonLd = {
     description:
       "Second-year B.Tech CSE (Cybersecurity) student at Karunya Institute of Technology and Sciences. Builds full-stack web apps and interactive 3D websites, with hands-on exposure to enterprise IT security and networking.",
     disambiguatingDescription:
-      "Second-year B.Tech CSE (Cybersecurity) student at Karunya Institute of Technology and Sciences, building full-stack web applications.",
+      "Allan K J (Allan K.J) is a B.Tech Computer Science and Engineering (CSE — Cybersecurity) undergraduate student at Karunya Institute of Technology and Sciences (Karunya University), Coimbatore, India; full-stack, AI, and 3D web developer and former IT Security & Networking Intern at ZF Group.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Coimbatore",
@@ -136,7 +150,9 @@ const profilePageJsonLd = {
     affiliation: {
       "@type": "CollegeOrUniversity",
       name: "Karunya Institute of Technology and Sciences",
-      sameAs: "https://www.karunya.edu/",
+      alternateName: ["Karunya University", "Karunya", "KITS Coimbatore"],
+      url: "https://karunya.edu/",
+      sameAs: "https://karunya.edu/",
     },
     worksFor: {
       "@type": "Organization",
@@ -144,6 +160,13 @@ const profilePageJsonLd = {
       sameAs: "https://www.zf.com/",
     },
     knowsAbout: [
+      "Computer Science and Engineering (CSE)",
+      "B.Tech CSE (Cybersecurity)",
+      "Cybersecurity",
+      "Network Security",
+      "IPsec VPN Architecture",
+      "Post-Quantum Cryptography",
+      "Full-Stack Web Development",
       "Python",
       "TypeScript",
       "JavaScript",
@@ -157,11 +180,6 @@ const profilePageJsonLd = {
       "GSAP",
       "Lenis",
       "Node.js",
-      "Cybersecurity",
-      "Network Security",
-      "IPsec VPN Architecture",
-      "Post-Quantum Cryptography",
-      "Full-Stack Web Development",
       "Linux System Administration",
       "Docker",
       "Git",
