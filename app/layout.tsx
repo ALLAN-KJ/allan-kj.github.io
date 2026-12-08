@@ -154,11 +154,6 @@ const profilePageJsonLd = {
       url: "https://karunya.edu/",
       sameAs: "https://karunya.edu/",
     },
-    worksFor: {
-      "@type": "Organization",
-      name: "ZF Group (ZF Friedrichshafen AG)",
-      sameAs: "https://www.zf.com/",
-    },
     knowsAbout: [
       "Computer Science and Engineering (CSE)",
       "B.Tech CSE (Cybersecurity)",
