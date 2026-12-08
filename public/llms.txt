@@ -38,11 +38,11 @@ Also known as: Allan K.J, Allan K. J, Allan KJ, ALLAN-KJ
 
 ## Certifications & Workshops
 
-- **Google Cloud Certified — Generative AI Leader** — Google Cloud (Nov 26, 2026 | Credential ID: `8ce04321d17845e18f3ba98e778c6dac`, Series ID: 87316)
+- **Google Cloud Certified — Generative AI Leader** — Google Cloud (Nov 26, 2026 | Credential ID: `8ce04321d17845e18f3ba98e778c6dac`, Series ID: 87316 | Verify: https://www.credly.com/badges/009c9741-6425-4edd-bc9d-fefff7034aba)
 - **Red Hat System Administration I (RH124 - RHA) - Ver. 10** — Red Hat (March 22, 2026 | Verify: https://www.credly.com/badges/d96a0650-ceea-430e-85cd-f56ea4f194a0)
 - **Oracle Java Foundations (1Z0-811)** — Oracle (Sept 24, 2026 | Credential ID: `ORACLE-1Z0-811`)
 - **Artificial Intelligence Fundamentals** — IBM SkillsBuild (Oct 28, 2026 | Verify: https://www.credly.com/badges/49bc6703-d622-46a9-a8c5-1a1a95fdd993)
-- **Introduction to IoT** — Cisco Networking Academy (Mar 22, 2026)
+- **Introduction to IoT** — Cisco Networking Academy (Mar 22, 2026 | Verify: https://www.credly.com/badges/c578ec7f-8ccc-45cf-b892-d6c733369bde)
 - **Privacy and Security in Online Social Media** — NPTEL / IIIT Hyderabad & IIT Madras (Jul–Oct 2026, 67% Elite badge | Credential ID: `NPTEL26CS141S1084806030` | Verify: https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS141S1084806030)
 - **Workshops**: EC-Council Cybersecurity Workshop (1 CPE credit); AIORI-3 Workshop on Internet Measurements (MeitY / NIXI & APNIC Foundation, Sept 8, 2026)
 

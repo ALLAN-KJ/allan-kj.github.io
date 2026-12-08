@@ -94,6 +94,7 @@ export default function Certifications() {
       image: "/certificates/google-cloud-genai-leader.png",
       date: "Nov 26, 2026",
       credentialId: "8ce04321d17845e18f3ba98e778c6dac",
+      verifyUrl: "https://www.credly.com/badges/009c9741-6425-4edd-bc9d-fefff7034aba",
     },
     {
       title: "Red Hat System Administration I (RH124 - RHA) - Ver. 10",
@@ -125,6 +126,7 @@ export default function Certifications() {
       description: "Student-level credential verifying course completion for Introduction to Internet of Things, covering IoT architecture, digital transformation, automation, and cybersecurity.",
       image: "/certificates/cisco-iot.png",
       date: "Mar 22, 2026",
+      verifyUrl: "https://www.credly.com/badges/c578ec7f-8ccc-45cf-b892-d6c733369bde",
     },
     {
       title: "Privacy and Security in Online Social Media",

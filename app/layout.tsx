@@ -195,6 +195,7 @@ const profilePageJsonLd = {
           "@type": "Organization",
           name: "Google Cloud",
         },
+        url: "https://www.credly.com/badges/009c9741-6425-4edd-bc9d-fefff7034aba",
       },
       {
         "@type": "EducationalOccupationalCredential",
@@ -233,6 +234,7 @@ const profilePageJsonLd = {
           "@type": "Organization",
           name: "Cisco Networking Academy",
         },
+        url: "https://www.credly.com/badges/c578ec7f-8ccc-45cf-b892-d6c733369bde",
       },
       {
         "@type": "EducationalOccupationalCredential",
@@ -267,8 +269,10 @@ const profilePageJsonLd = {
       "https://github.com/ALLAN-KJ",
       "https://linkedin.com/in/allan-k-j-21389838a",
       "https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL26CS141S1084806030",
+      "https://www.credly.com/badges/009c9741-6425-4edd-bc9d-fefff7034aba",
       "https://www.credly.com/badges/d96a0650-ceea-430e-85cd-f56ea4f194a0",
       "https://www.credly.com/badges/49bc6703-d622-46a9-a8c5-1a1a95fdd993",
+      "https://www.credly.com/badges/c578ec7f-8ccc-45cf-b892-d6c733369bde",
     ],
     mainEntityOfPage: {
       "@type": "WebPage",
