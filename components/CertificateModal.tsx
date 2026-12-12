@@ -74,7 +74,6 @@ export default function CertificateModal({
         {/* Header Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#0A0B0F]/80">
           <div className="flex items-center gap-3">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#D9A15C] animate-pulse" />
             <span className="text-[#D9A15C] font-mono text-xs uppercase tracking-widest font-semibold">
               {certificate.issuer}
             </span>

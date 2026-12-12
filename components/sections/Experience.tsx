@@ -156,7 +156,7 @@ export default function Experience() {
 
               <div className="reveal-text transition-transform duration-500 group-hover:translate-x-1">
                 <p className="text-[#D9A15C] font-medium tracking-[0.12em] uppercase text-xs mb-4">
-                  {exp.date} &bull; {exp.location}
+                  {exp.date}
                 </p>
                 <h3 
                   className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-3 tracking-[-0.02em]"

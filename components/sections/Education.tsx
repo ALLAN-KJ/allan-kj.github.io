@@ -114,7 +114,7 @@ export default function Education() {
       institution: "Karunya Institute of Technology and Sciences",
       degree: "B.Tech — Computer Science and Engineering (CSE)",
       specialization: "Specialisation: Cybersecurity",
-      location: "Coimbatore, India • Expected May 2029",
+      location: "Coimbatore, India",
       cgpa: "CGPA: 7.06 / 10",
     },
   ];

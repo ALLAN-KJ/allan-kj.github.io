@@ -195,7 +195,7 @@ export default function Certifications() {
 
               <div className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">
                 <p className="text-[#D9A15C] font-medium tracking-[0.12em] uppercase text-xs mb-3">
-                  {cert.issuer}{cert.date ? ` • ${cert.date}` : ""}
+                  {cert.issuer}
                 </p>
                 <h3 
                   className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-3 tracking-[-0.02em]"
@@ -219,8 +219,7 @@ export default function Certifications() {
 
         {/* Compact Workshops Sub-Group */}
         <div className="w-full md:w-[85%] mx-auto mt-20 pt-12 border-t border-white/5">
-          <div className="flex items-center gap-3 mb-8">
-            <span className="w-2 h-2 rounded-full bg-[#D9A15C]" />
+          <div className="mb-8">
             <h3 className="text-xs md:text-sm font-mono uppercase tracking-[0.15em] text-[#D9A15C] font-semibold">
               Workshops &amp; Seminars
             </h3>
