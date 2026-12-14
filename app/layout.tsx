@@ -24,8 +24,8 @@ const clashDisplay = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://allan-kj.github.io"),
-  applicationName: "Allan K J",
-  title: "Allan K J — Cybersecurity Student & Developer",
+  applicationName: "ALLAN K.J",
+  title: "ALLAN K.J — Cybersecurity Student & Developer",
   description:
     "Portfolio of Allan K J (Allan K.J), a B.Tech CSE (Cybersecurity) student in Computer Science and Engineering at Karunya Institute of Technology and Sciences (Karunya University). Projects, internships, and certifications.",
   keywords: [
@@ -56,11 +56,11 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Allan K J — Cybersecurity Student & Developer",
+    title: "ALLAN K.J — Cybersecurity Student & Developer",
     description:
       "Portfolio of Allan K J (Allan K.J), a B.Tech CSE (Cybersecurity) student in Computer Science and Engineering at Karunya Institute of Technology and Sciences (Karunya University). Projects, internships, and certifications.",
     url: "https://allan-kj.github.io/",
-    siteName: "Allan K J",
+    siteName: "ALLAN K.J",
     type: "website",
     images: [
       {
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Allan K J — Cybersecurity Student & Developer",
+    title: "ALLAN K.J — Cybersecurity Student & Developer",
     description:
       "Portfolio of Allan K J (Allan K.J), a B.Tech CSE (Cybersecurity) student in Computer Science and Engineering at Karunya Institute of Technology and Sciences (Karunya University). Projects, internships, and certifications.",
     images: ["https://allan-kj.github.io/og-image.png"],
@@ -106,8 +106,8 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": "https://allan-kj.github.io/#website",
-  name: "Allan K J",
-  alternateName: ["Allan K.J", "Allan K. J", "Allan KJ", "Allan K J Portfolio"],
+  name: "ALLAN K.J",
+  alternateName: ["Allan K.J", "Allan K J"],
   url: "https://allan-kj.github.io/",
   publisher: {
     "@id": PERSON_ID,
@@ -127,12 +127,12 @@ const profilePageJsonLd = {
   "@type": "ProfilePage",
   "@id": "https://allan-kj.github.io/#profilepage",
   url: "https://allan-kj.github.io/",
-  dateModified: buildDateModified,
+  dateModified: "2026-12-14",
   mainEntity: {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Allan K J",
-    alternateName: ["Allan K.J", "Allan K. J", "Allan KJ", "ALLAN-KJ"],
+    alternateName: ["ALLAN K.J", "Allan K.J", "Allan K. J", "Allan KJ", "ALLAN-KJ"],
     url: "https://allan-kj.github.io/",
     image: "https://allan-kj.github.io/og-image.png",
     email: "mailto:allan22kj@gmail.com",
