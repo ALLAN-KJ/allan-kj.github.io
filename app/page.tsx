@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
-import HeroTerminal from "@/components/HeroTerminal";
+import MacTerminal from "@/components/sections/MacTerminal";
 import Header from "@/components/Header";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
@@ -122,7 +122,9 @@ export default function Home() {
               ref={heroTerminalRef}
               className="w-full md:w-1/2 flex items-center justify-center md:justify-end opacity-0 translate-y-8 pointer-events-none relative z-20"
             >
-              <HeroTerminal />
+              <div className="w-full max-w-xl h-[380px] sm:h-[420px]">
+                <MacTerminal />
+              </div>
             </div>
           </section>
 
