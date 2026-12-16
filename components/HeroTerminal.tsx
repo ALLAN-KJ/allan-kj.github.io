@@ -73,6 +73,7 @@ Direct link: /resume.pdf`,
 
 export default function HeroTerminal() {
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
+  const [welcomeText, setWelcomeText] = useState("");
 
   const [inputVal, setInputVal] = useState("");
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
@@ -81,6 +82,22 @@ export default function HeroTerminal() {
 
   const terminalBodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const fullText = "Welcome to allan@portfolio\nType `help` to see available commands.";
+    let cancelled = false;
+    const typeWelcome = async () => {
+      for (let i = 1; i <= fullText.length; i++) {
+        if (cancelled) return;
+        await new Promise<void>((r) => setTimeout(r, 28));
+        if (!cancelled) setWelcomeText(fullText.slice(0, i));
+      }
+    };
+    typeWelcome();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Auto-scroll to bottom and only trap desktop wheel scroll when output overflows
   useEffect(() => {
@@ -243,7 +260,7 @@ export default function HeroTerminal() {
       >
         {/* Permanent Welcome Message */}
         <div className="whitespace-pre-wrap font-mono text-left">
-          Welcome to allan@portfolio{"\n"}Type `help` to see available commands.
+          {welcomeText}
         </div>
 
         {entries.map((entry) => (
