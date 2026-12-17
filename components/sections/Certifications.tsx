@@ -188,9 +188,6 @@ export default function Certifications() {
               {/* Desktop Hover Pill */}
               <div className="absolute top-8 right-8 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[0.7rem] text-[#D9A15C] font-mono tracking-wider opacity-80 group-hover:opacity-100 group-hover:bg-[#D9A15C]/15 group-hover:border-[#D9A15C]/40 transition-all duration-300">
                 <span>View Certificate</span>
-                <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
               </div>
 
               <div className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">
@@ -251,9 +248,6 @@ export default function Certifications() {
                       <p className="text-[#D9A15C] font-medium tracking-[0.12em] uppercase text-[0.7rem]">
                         {ws.issuer}
                       </p>
-                      <svg className="w-3.5 h-3.5 text-[#D9A15C]/70 group-hover:text-[#D9A15C] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                      </svg>
                     </div>
                     <h4 className="spider-glitch text-lg md:text-xl font-bold font-heading text-[#EDEDF2] mb-2 tracking-[-0.01em]">
                       {ws.title}

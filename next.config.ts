@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 95],
   },
   allowedDevOrigins: ["10.2.5.79", "192.168.29.112", "192.168.1.9", "10.244.8.236"],
 };

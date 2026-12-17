@@ -234,6 +234,7 @@ export default function HeroTerminal() {
 
   return (
     <div
+      data-no-invert
       onClick={handleTerminalClick}
       className="w-full max-w-[540px] h-[420px] bg-[#0D1017] border border-[#1E232E] rounded-xl shadow-2xl flex flex-col overflow-hidden font-mono text-[12px] sm:text-[13.5px] leading-relaxed text-left cursor-text"
     >

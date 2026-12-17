@@ -2,7 +2,8 @@
 
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from "motion/react";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { Sun, Moon } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -20,6 +21,126 @@ export default function Header() {
   const { scrollY, scrollYProgress } = useScroll();
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState("hero");
+  const [isLight, setIsLight] = useState(false);
+  const themeBtnRef = useRef<HTMLButtonElement>(null);
+  const transitionStepRef = useRef(0);
+  const lastToggleRef = useRef(0);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light") {
+      document.documentElement.classList.add("light");
+      setIsLight(true);
+    }
+  }, []);
+
+  const toggleTheme = async () => {
+    const now = Date.now();
+    if (now - lastToggleRef.current < 2000) return;
+    lastToggleRef.current = now;
+
+    const apply = () => {
+      const nextLight = document.documentElement.classList.toggle("light");
+      localStorage.setItem("theme", nextLight ? "light" : "dark");
+      setIsLight(nextLight);
+    };
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      apply();
+      return;
+    }
+
+    const rect = themeBtnRef.current?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : 0;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const step = transitionStepRef.current;
+    transitionStepRef.current = (step + 1) % 4;
+
+    const transition = document.startViewTransition(apply);
+    try {
+      await transition.ready;
+
+      if (step === 0) {
+        // 1. Circle Ripple from toggle button
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 1300,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      } else if (step === 1) {
+        // 2. Diagonal Polygon Wipe
+        document.documentElement.animate(
+          {
+            clipPath: [
+              "polygon(50% -71%, -50% 71%, -50% 71%, 50% -71%)",
+              "polygon(50% -71%, -50% 71%, 50% 171%, 171% 50%)",
+            ],
+          },
+          {
+            duration: 1400,
+            easing: "cubic-bezier(0.76, 0.32, 0.29, 0.99)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      } else if (step === 2) {
+        // 3. Soft Blur & Scale Fade (subtle blur)
+        document.documentElement.animate(
+          {
+            opacity: [1, 0],
+            filter: ["blur(0px)", "blur(3px)"],
+            transform: ["scale(1)", "scale(0.99)"],
+          },
+          {
+            duration: 1400,
+            easing: "ease-in-out",
+            pseudoElement: "::view-transition-old(root)",
+          }
+        );
+        document.documentElement.animate(
+          {
+            opacity: [0, 1],
+            filter: ["blur(3px)", "blur(0px)"],
+            transform: ["scale(1.01)", "scale(1)"],
+          },
+          {
+            duration: 1400,
+            easing: "ease-in-out",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      } else {
+        // 4. Slow Horizontal Line Wipe (right-to-left / left-to-right)
+        document.documentElement.animate(
+          {
+            clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
+          },
+          {
+            duration: 1500,
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      }
+    } catch {
+      // Fallback if transition is aborted
+    }
+  };
 
   // Nav background & backdrop blur smoothly adjust as you scroll (compositor-only, zero-reflow)
   const navBackground = useTransform(scrollY, [0, 100], ["rgba(10, 10, 10, 0)", "rgba(10, 10, 11, 0.9)"]);
@@ -131,6 +252,14 @@ export default function Header() {
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
+            <button
+              ref={themeBtnRef}
+              onClick={toggleTheme}
+              aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+              className="text-[#9A9AA5] hover:text-[#D9A15C] transition-colors p-2 inline-flex items-center justify-center focus-visible:text-[#D9A15C] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D9A15C]/50 rounded-sm cursor-pointer"
+            >
+              {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
           </div>
         </div>
 

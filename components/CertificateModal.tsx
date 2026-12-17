@@ -130,9 +130,6 @@ export default function CertificateModal({
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9A15C]/15 hover:bg-[#D9A15C]/25 border border-[#D9A15C]/40 text-xs md:text-sm font-medium text-[#D9A15C] transition-all duration-200 cursor-pointer"
               >
                 <span>Verify Credential</span>
-                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
               </a>
             )}
 
@@ -143,9 +140,6 @@ export default function CertificateModal({
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs md:text-sm font-medium text-[#EDEDF2] hover:text-[#D9A15C] transition-all duration-200 cursor-pointer"
             >
               <span>View Full Resolution</span>
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
             </a>
 
             <button
