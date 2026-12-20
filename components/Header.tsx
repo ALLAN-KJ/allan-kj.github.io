@@ -22,7 +22,6 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState("hero");
   const [isLight, setIsLight] = useState(false);
-  const themeBtnRef = useRef<HTMLButtonElement>(null);
   const transitionStepRef = useRef(0);
   const lastToggleRef = useRef(0);
 
@@ -34,10 +33,12 @@ export default function Header() {
     }
   }, []);
 
-  const toggleTheme = async () => {
+  const toggleTheme = async (e: React.MouseEvent<HTMLButtonElement>) => {
     const now = Date.now();
     if (now - lastToggleRef.current < 2000) return;
     lastToggleRef.current = now;
+
+    const btnRect = e.currentTarget.getBoundingClientRect();
 
     const apply = () => {
       const nextLight = document.documentElement.classList.toggle("light");
@@ -53,9 +54,8 @@ export default function Header() {
       return;
     }
 
-    const rect = themeBtnRef.current?.getBoundingClientRect();
-    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-    const y = rect ? rect.top + rect.height / 2 : 0;
+    const x = btnRect.left + btnRect.width / 2;
+    const y = btnRect.top + btnRect.height / 2;
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
@@ -253,7 +253,6 @@ export default function Header() {
               </svg>
             </a>
             <button
-              ref={themeBtnRef}
               onClick={toggleTheme}
               aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
               className="text-[#9A9AA5] hover:text-[#D9A15C] transition-colors p-2 inline-flex items-center justify-center focus-visible:text-[#D9A15C] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D9A15C]/50 rounded-sm cursor-pointer"
@@ -263,16 +262,25 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile Hamburger */}
-        <button
-          className="md:hidden p-2 text-white hover:text-primary transition-colors flex flex-col justify-center items-center gap-1.5 w-12 h-12 z-[60]"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Menu"
-        >
-          <motion.span animate={isOpen ? { rotate: 45, y: 8, backgroundColor: "var(--primary)" } : { rotate: 0, y: 0, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-transform"></motion.span>
-          <motion.span animate={isOpen ? { opacity: 0 } : { opacity: 1, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-opacity"></motion.span>
-          <motion.span animate={isOpen ? { rotate: -45, y: -8, backgroundColor: "var(--primary)" } : { rotate: 0, y: 0, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-transform"></motion.span>
-        </button>
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-1 md:hidden z-[60]">
+          <button
+            onClick={toggleTheme}
+            aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+            className="text-[#9A9AA5] hover:text-[#D9A15C] transition-colors p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center focus-visible:text-[#D9A15C] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D9A15C]/50 rounded-sm cursor-pointer"
+          >
+            {isLight ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+          </button>
+          <button
+            className="p-2 text-white hover:text-primary transition-colors flex flex-col justify-center items-center gap-1.5 w-12 h-12"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Menu"
+          >
+            <motion.span animate={isOpen ? { rotate: 45, y: 8, backgroundColor: "var(--primary)" } : { rotate: 0, y: 0, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-transform"></motion.span>
+            <motion.span animate={isOpen ? { opacity: 0 } : { opacity: 1, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-opacity"></motion.span>
+            <motion.span animate={isOpen ? { rotate: -45, y: -8, backgroundColor: "var(--primary)" } : { rotate: 0, y: 0, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-transform"></motion.span>
+          </button>
+        </div>
 
         {/* Progress Bar */}
         <motion.div
