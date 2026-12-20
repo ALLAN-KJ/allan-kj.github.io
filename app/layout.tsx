@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://allan-kj.github.io/",
   },
-  authors: [{ name: "Allan K J", url: "https://allan-kj.github.io/" }],
+  authors: [{ name: "ALLAN K.J", url: "https://allan-kj.github.io/" }],
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         url: "https://allan-kj.github.io/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Allan K J — Cybersecurity Student & Developer",
+        alt: "ALLAN K.J — Cybersecurity Student & Developer",
       },
     ],
   },
@@ -131,8 +131,8 @@ const profilePageJsonLd = {
   mainEntity: {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: "Allan K J",
-    alternateName: ["ALLAN K.J", "Allan K.J", "Allan K. J", "Allan KJ", "ALLAN-KJ"],
+    name: "ALLAN K.J",
+    alternateName: ["Allan K.J", "Allan K. J", "Allan KJ", "Allan K J", "ALLAN-KJ"],
     url: "https://allan-kj.github.io/",
     image: "https://allan-kj.github.io/og-image.png",
     email: "mailto:allan22kj@gmail.com",
