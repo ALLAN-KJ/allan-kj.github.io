@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree, invalidate, extend } from "@react-three/fib
 import { OrbitControls, Environment, RoundedBox, Text, useTexture, MeshTransmissionMaterial, shaderMaterial } from "@react-three/drei";
 import { EffectComposer, Glitch } from "@react-three/postprocessing";
 import * as THREE from "three";
-import { useRef, useEffect, useState, Suspense } from "react";
+import { useRef, useEffect, useState, useSyncExternalStore, Suspense } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -51,47 +51,80 @@ const RippleShaderMaterial = shaderMaterial(
 
 extend({ RippleShaderMaterial });
 
+const INTER_FONT_URL =
+  "https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+const subscribeReducedMotion = (cb: () => void) => {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const getReducedMotionSnapshot = () => window.matchMedia(REDUCED_MOTION_QUERY).matches;
+const getReducedMotionServerSnapshot = () => false;
+
 function IDCard({ isMobile = false }: { isMobile?: boolean }) {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const photoTexture = useTexture(`${basePath}/images/allan_coat.png`);
   const photoTextureBw = useTexture(`${basePath}/images/allan_coatbw.png`);
   const [hovered, setHovered] = useState(false);
-  const materialRef = useRef<any>(null);
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
+  );
+  const canHoverRef = useRef(false);
+  const materialRef = useRef<{ uTime: number; uHover: number; uPointer: THREE.Vector2 } | null>(null);
+
+  useEffect(() => {
+    const hoverMq = window.matchMedia("(hover: hover)");
+    canHoverRef.current = hoverMq.matches;
+
+    const onHoverChange = (e: MediaQueryListEvent) => {
+      canHoverRef.current = e.matches;
+    };
+    hoverMq.addEventListener("change", onHoverChange);
+
+    return () => {
+      hoverMq.removeEventListener("change", onHoverChange);
+      photoTexture.dispose();
+      photoTextureBw.dispose();
+    };
+  }, [photoTexture, photoTextureBw]);
 
   useFrame((state, delta) => {
-    if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const target = hovered ? 1 : 0;
-      
-      if (materialRef.current) {
-        materialRef.current.uTime = state.clock.elapsedTime;
-        if (reducedMotion) {
-          materialRef.current.uHover = target;
-        } else {
-          materialRef.current.uHover = THREE.MathUtils.lerp(
-            materialRef.current.uHover,
-            target,
-            delta * 5
-          );
-        }
-        if (hovered || materialRef.current.uHover > 0.01) {
-          invalidate();
-        }
-      }
+    if (!canHoverRef.current || !materialRef.current) return;
+    const clamped = Math.min(delta, 0.05);
+    const target = hovered ? 1 : 0;
+
+    materialRef.current.uTime = state.clock.elapsedTime;
+    if (reducedMotion) {
+      materialRef.current.uHover = target;
+    } else {
+      materialRef.current.uHover = THREE.MathUtils.lerp(
+        materialRef.current.uHover,
+        target,
+        clamped * 5
+      );
+    }
+    if (hovered || materialRef.current.uHover > 0.01) {
+      invalidate();
     }
   });
 
   return (
     <group>
-      <EffectComposer>
-        <Glitch
-          delay={[1.5, 3.5]}
-          duration={[0.1, 0.3]}
-          strength={[0.1, 0.2]}
-          active={hovered && !window.matchMedia("(prefers-reduced-motion: reduce)").matches}
-          ratio={0.5}
-        />
-      </EffectComposer>
+      {hovered && !reducedMotion && (
+        <EffectComposer>
+          <Glitch
+            delay={[1.5, 3.5]}
+            duration={[0.1, 0.3]}
+            strength={[0.1, 0.2]}
+            active
+            ratio={0.5}
+          />
+        </EffectComposer>
+      )}
 
       {/* Main Card */}
       <RoundedBox args={[3.4, 2.1, 0.05]} radius={0.05} smoothness={4}>
@@ -135,7 +168,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
           color="#D9A15C"
           anchorX="left"
           anchorY="middle"
-          font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
+          font={INTER_FONT_URL}
         >
           CURRENTLY: B.TECH STUDENT | OPEN TO INTERNSHIPS
         </Text>
@@ -147,7 +180,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
           color="#ffffff"
           anchorX="left"
           anchorY="middle"
-          font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
+          font={INTER_FONT_URL}
         >
           ALLAN K J
         </Text>
@@ -161,7 +194,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
           anchorY="middle"
           maxWidth={2}
           lineHeight={1.5}
-          font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
+          font={INTER_FONT_URL}
         >
           Karunya Institute of Technology and Sciences
         </Text>
@@ -174,7 +207,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
           anchorX="left"
           anchorY="middle"
           maxWidth={2}
-          font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
+          font={INTER_FONT_URL}
         >
           B.Tech Cybersecurity
         </Text>
@@ -182,7 +215,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
         {/* Photo Frame / Border */}
         <mesh position={[1.0, 0, -0.001]}>
           <planeGeometry args={[0.85, 1.05]} />
-          <meshBasicMaterial color={[1.5, 1.5, 1.5] as any} toneMapped={false} />
+          <meshBasicMaterial color={[1.5, 1.5, 1.5]} toneMapped={false} />
         </mesh>
 
         {/* Photo with Interactive Ripple Shader */}
@@ -197,7 +230,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
           }}
         >
           <planeGeometry args={[0.8, 1.0]} />
-          {/* @ts-ignore */}
+          {/* @ts-expect-error custom shader material registered via extend() */}
           <rippleShaderMaterial 
             ref={materialRef} 
             uTexture={photoTexture} 
@@ -209,7 +242,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
         {/* Bottom Bar Accent */}
         <mesh position={[-0.2, -0.7, 0]}>
           <planeGeometry args={[2.0, 0.05]} />
-          <meshBasicMaterial color={[1.53, 1.134, 0.648] as any} toneMapped={false} />
+          <meshBasicMaterial color={[1.53, 1.134, 0.648]} toneMapped={false} />
         </mesh>
       </group>
 
@@ -234,7 +267,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
           color="#D9A15C"
           anchorX="center"
           anchorY="middle"
-          font="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff"
+          font={INTER_FONT_URL}
           material-side={THREE.FrontSide}
         >
           URK25CS6018
@@ -247,24 +280,39 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
 // Helper: fires once after the GL context is ready, then calls ScrollTrigger.refresh
 // Also invalidates the frame loop on every scroll event so scrub animations render
 function SceneReadyRefresher() {
-  const { gl } = useThree();
+  const { gl, scene } = useThree();
   const refreshed = useRef(false);
 
   useEffect(() => {
-    // Throttled scroll invalidation — cap at ~60fps to avoid over-rendering
+    const canvas = gl.domElement;
+    const handleContextLost = (e: Event) => e.preventDefault();
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+
     let ticking = false;
+    let rafId = 0;
     const onScroll = () => {
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(() => {
+        rafId = requestAnimationFrame(() => {
           invalidate();
           ticking = false;
         });
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      canvas.removeEventListener("webglcontextlost", handleContextLost, false);
+      scene.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        mesh.geometry?.dispose?.();
+        const mat = mesh.material;
+        if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
+        else mat?.dispose?.();
+      });
+    };
+  }, [gl, scene]);
 
   useFrame(() => {
     if (!refreshed.current && gl.domElement) {
@@ -276,19 +324,16 @@ function SceneReadyRefresher() {
   return null;
 }
 
-function SceneContent() {
+function SceneContent({ isMobile }: { isMobile: boolean }) {
   const scrollGroupRef = useRef<THREE.Group>(null);
   const pivotGroupRef = useRef<THREE.Group>(null);
   const entryGroupRef = useRef<THREE.Group>(null);
   const idleSwayRef = useRef<gsap.core.Tween | null>(null);
   const idleFloatRef = useRef<gsap.core.Tween | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    return () => clearTimeout(resumeTimerRef.current);
   }, []);
 
   // GSAP animation: Scroll-driven persistent 3D object
@@ -458,7 +503,8 @@ function SceneContent() {
           }
         }}
         onEnd={() => {
-          setTimeout(() => {
+          clearTimeout(resumeTimerRef.current);
+          resumeTimerRef.current = setTimeout(() => {
             if (idleSwayRef.current?.paused()) idleSwayRef.current.play();
             if (idleFloatRef.current?.paused()) idleFloatRef.current.play();
           }, 2000);
@@ -469,12 +515,52 @@ function SceneContent() {
 }
 
 export default function Scene() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isTabActive, setIsTabActive] = useState(true);
+
+  useEffect(() => {
+    const checkMobile = () =>
+      setIsMobile(window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches);
+    checkMobile();
+
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(checkMobile, 150);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    const onVisibility = () => setIsTabActive(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    let observer: IntersectionObserver | undefined;
+    if (containerRef.current && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => setIsVisible(entry.isIntersecting),
+        { threshold: 0 }
+      );
+      observer.observe(containerRef.current);
+    }
+
+    return () => {
+      clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibility);
+      observer?.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="absolute inset-0 h-full w-full pointer-events-auto" style={{ zIndex: 0 }}>
+    <div ref={containerRef} className="absolute inset-0 h-full w-full pointer-events-auto" style={{ zIndex: 0 }}>
       <ErrorBoundary>
-        {/* Cap DPR at 2 */}
-        <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 4.5], fov: 45 }} frameloop="demand">
-          <SceneContent />
+        <Canvas
+          dpr={isMobile ? [1, 1.5] : [1, 2]}
+          camera={{ position: [0, 0, 4.5], fov: 45 }}
+          frameloop={isVisible && isTabActive ? "demand" : "never"}
+        >
+          <SceneContent isMobile={isMobile} />
         </Canvas>
       </ErrorBoundary>
     </div>

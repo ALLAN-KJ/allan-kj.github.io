@@ -9,12 +9,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
       return;
     }
 
     const lenis = new Lenis({
+      autoRaf: false,
       duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
@@ -34,22 +37,30 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     };
 
     gsap.ticker.add(rafHandler);
-    // lagSmoothing(0) ensures no artificial time dilation or sudden position jumps during Lenis RAF chaining
+    // lagSmoothing(0) prevents artificial time dilation or jumps during Lenis RAF chaining
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once DOM layout stabilizes
+    // Refresh ScrollTrigger once layout stabilizes and on debounced resize/orientation changes
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleRefresh = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 180);
+    };
+
     const refreshTimer = setTimeout(() => {
       ScrollTrigger.refresh();
     }, 200);
 
-    const handleLoad = () => {
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener("load", handleLoad);
+    window.addEventListener("load", scheduleRefresh, { passive: true });
+    window.addEventListener("orientationchange", scheduleRefresh, { passive: true });
 
     return () => {
       clearTimeout(refreshTimer);
-      window.removeEventListener("load", handleLoad);
+      clearTimeout(resizeTimer);
+      window.removeEventListener("load", scheduleRefresh);
+      window.removeEventListener("orientationchange", scheduleRefresh);
       gsap.ticker.remove(rafHandler);
       (window as unknown as { lenis?: Lenis }).lenis = undefined;
       lenis.destroy();

@@ -1,11 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
+import type SplitType from "split-type";
+import { createHeadingReveal } from "@/lib/scroll-reveal";
 
-export default function Education() {
+const EDUCATION_LIST = [
+  {
+    institution: "Karunya Institute of Technology and Sciences",
+    degree: "B.Tech — Computer Science and Engineering (CSE)",
+    specialization: "Specialisation: Cybersecurity",
+    location: "Coimbatore, India",
+    cgpa: "CGPA: 7.06 / 10",
+  },
+];
+
+function Education() {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -76,26 +87,7 @@ export default function Education() {
             }
           });
 
-          headingSplit = new SplitType(".education-heading", { types: "chars" });
-          if (headingSplit.chars) {
-            gsap.fromTo(
-              headingSplit.chars,
-              { y: 60, opacity: 0, scale: 0.75 },
-              {
-                y: 0,
-                opacity: 1,
-                scale: 1,
-                stagger: 0.04,
-                ease: "back.out(1.8)",
-                duration: 0.75,
-                scrollTrigger: {
-                  trigger: ".education-heading",
-                  start: "top 85%",
-                  once: true,
-                },
-              }
-            );
-          }
+          headingSplit = createHeadingReveal(".education-heading");
         }
 
         return () => {
@@ -109,16 +101,6 @@ export default function Education() {
     };
   }, []);
 
-  const educationList = [
-    {
-      institution: "Karunya Institute of Technology and Sciences",
-      degree: "B.Tech — Computer Science and Engineering (CSE)",
-      specialization: "Specialisation: Cybersecurity",
-      location: "Coimbatore, India",
-      cgpa: "CGPA: 7.06 / 10",
-    },
-  ];
-
   return (
     <section id="education" ref={containerRef} className="py-48 w-full bg-[#0C0D12] relative overflow-hidden border-t border-white/5">
       <div className="max-w-6xl mx-auto px-6 relative z-10">
@@ -130,13 +112,13 @@ export default function Education() {
         </h2>
 
         <div className="relative border-l-2 border-primary/20 ml-4 md:ml-12">
-          {educationList.map((edu, idx) => (
+          {EDUCATION_LIST.map((edu, idx) => (
             <div
               key={idx}
               ref={(el) => {
                 itemsRef.current[idx] = el;
               }}
-              className="gpu-accel mb-24 relative pl-10 md:pl-16 group"
+              className="mb-24 relative pl-10 md:pl-16 group"
             >
               <div className="timeline-dot absolute -left-[11px] top-2 w-4 h-4 rounded-full border-2 border-[#D9A15C]/60 bg-[#0A0B0F] z-10 transition-all duration-500 group-hover:border-[#D9A15C] group-hover:bg-[#D9A15C]/20" />
 
@@ -144,7 +126,7 @@ export default function Education() {
                 <p className="text-[#D9A15C] font-medium tracking-[0.12em] uppercase text-xs mb-4">
                   {edu.location}
                 </p>
-                <h3 
+                <h3
                   className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-3 tracking-[-0.02em]"
                   data-text={edu.institution}
                 >
@@ -161,3 +143,5 @@ export default function Education() {
     </section>
   );
 }
+
+export default memo(Education);

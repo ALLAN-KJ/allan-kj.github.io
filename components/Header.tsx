@@ -7,7 +7,7 @@ import { Sun, Moon } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const links = [
+const LINKS = [
   { name: "Home", href: "#hero", id: "hero" },
   { name: "Projects", href: "#projects", id: "projects" },
   { name: "Experience", href: "#experience", id: "experience" },
@@ -15,6 +15,17 @@ const links = [
   { name: "Skills", href: "#skills", id: "skills" },
   { name: "Competitions", href: "#competitions", id: "competitions" },
   { name: "Contact", href: "#contact", id: "contact" },
+];
+
+const SECTION_TARGETS = [
+  { id: "hero", targetId: "hero" },
+  { id: "projects", targetId: "projects" },
+  { id: "experience", targetId: "experience" },
+  { id: "education", targetId: "education" },
+  { id: "education", targetId: "certifications" },
+  { id: "skills", targetId: "skills" },
+  { id: "competitions", targetId: "competitions" },
+  { id: "contact", targetId: "contact" },
 ];
 
 export default function Header() {
@@ -29,7 +40,8 @@ export default function Header() {
     const saved = localStorage.getItem("theme");
     if (saved === "light") {
       document.documentElement.classList.add("light");
-      setIsLight(true);
+      const rafId = requestAnimationFrame(() => setIsLight(true));
+      return () => cancelAnimationFrame(rafId);
     }
   }, []);
 
@@ -142,9 +154,8 @@ export default function Header() {
     }
   };
 
-  // Nav background & backdrop blur smoothly adjust as you scroll (compositor-only, zero-reflow)
-  const navBackground = useTransform(scrollY, [0, 100], ["rgba(10, 10, 10, 0)", "rgba(10, 10, 11, 0.9)"]);
-  const navBackdropFilter = useTransform(scrollY, [0, 100], ["blur(0px)", "blur(24px)"]);
+  // Compositor-only header backdrop crossfade (avoids animating backdrop-filter blur every frame)
+  const navOverlayOpacity = useTransform(scrollY, [0, 100], [0, 1]);
 
   // Progress bar smoothing
   const scaleX = useSpring(scrollYProgress, {
@@ -157,18 +168,8 @@ export default function Header() {
     gsap.registerPlugin(ScrollTrigger);
 
     const triggers: ScrollTrigger[] = [];
-    const sectionTargets = [
-      { id: "hero", targetId: "hero" },
-      { id: "projects", targetId: "projects" },
-      { id: "experience", targetId: "experience" },
-      { id: "education", targetId: "education" },
-      { id: "education", targetId: "certifications" },
-      { id: "skills", targetId: "skills" },
-      { id: "competitions", targetId: "competitions" },
-      { id: "contact", targetId: "contact" },
-    ];
 
-    sectionTargets.forEach(({ id, targetId }) => {
+    SECTION_TARGETS.forEach(({ id, targetId }) => {
       const section = document.getElementById(targetId);
       if (!section) return;
       const trigger = ScrollTrigger.create({
@@ -197,14 +198,14 @@ export default function Header() {
 
   return (
     <>
-      <motion.header
-        style={{
-          backgroundColor: navBackground,
-          backdropFilter: navBackdropFilter,
-          WebkitBackdropFilter: navBackdropFilter
-        }}
-        className="fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between px-6 border-b border-primary/20 shadow-lg shadow-black/20 transition-colors"
+      <header
+        className="fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between px-6 border-b border-primary/20 shadow-lg shadow-black/20"
       >
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: navOverlayOpacity }}
+          className="pointer-events-none absolute inset-0 -z-10 bg-[#0A0A0B]/90 backdrop-blur-xl"
+        />
         <div className="text-sm font-semibold font-heading text-[#EDEDF2] tracking-[0.06em] uppercase hover:text-[#D9A15C] transition-colors">
           ALLAN K.J
         </div>
@@ -212,7 +213,7 @@ export default function Header() {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-2 lg:gap-6 xl:gap-8">
           <nav className="flex gap-1.5 lg:gap-4 xl:gap-6">
-            {links.map((link) => {
+            {LINKS.map((link) => {
               const isActive = activeId === link.id;
               return (
                 <Link
@@ -287,7 +288,7 @@ export default function Header() {
           className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#D9A15C]/70 origin-left"
           style={{ scaleX }}
         />
-      </motion.header>
+      </header>
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -298,7 +299,7 @@ export default function Header() {
             exit={{ opacity: 0, y: -20 }}
             className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden"
           >
-            {links.map((link) => {
+            {LINKS.map((link) => {
               const isActive = activeId === link.id;
               return (
                 <Link

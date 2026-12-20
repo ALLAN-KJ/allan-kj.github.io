@@ -1,11 +1,27 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
+import type SplitType from "split-type";
+import { createHeadingReveal } from "@/lib/scroll-reveal";
 
-export default function Skills() {
+const SKILL_CATEGORIES = [
+  {
+    title: "Languages",
+    skills: ["Python", "TypeScript", "JavaScript", "C", "Java", "HTML5 & CSS3"],
+  },
+  {
+    title: "Frameworks & 3D",
+    skills: ["Next.js", "React", "Three.js", "Tailwind CSS", "GSAP", "Node.js"],
+  },
+  {
+    title: "Security & Tools",
+    skills: ["Cybersecurity", "Linux System Administration", "Docker", "Git", "Groq API", "IoT"],
+  },
+];
+
+function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -47,26 +63,7 @@ export default function Skills() {
             }
           );
 
-          headingSplit = new SplitType(".skills-heading", { types: "chars" });
-          if (headingSplit.chars) {
-            gsap.fromTo(
-              headingSplit.chars,
-              { y: 60, opacity: 0, scale: 0.75 },
-              {
-                y: 0,
-                opacity: 1,
-                scale: 1,
-                stagger: 0.04,
-                ease: "back.out(1.8)",
-                duration: 0.75,
-                scrollTrigger: {
-                  trigger: ".skills-heading",
-                  start: "top 85%",
-                  once: true,
-                },
-              }
-            );
-          }
+          headingSplit = createHeadingReveal(".skills-heading");
         }
 
         return () => {
@@ -80,21 +77,6 @@ export default function Skills() {
     };
   }, []);
 
-  const skillCategories = [
-    {
-      title: "Languages",
-      skills: ["Python", "TypeScript", "JavaScript", "C", "Java", "HTML5 & CSS3"],
-    },
-    {
-      title: "Frameworks & 3D",
-      skills: ["Next.js", "React", "Three.js", "Tailwind CSS", "GSAP", "Node.js"],
-    },
-    {
-      title: "Security & Tools",
-      skills: ["Cybersecurity", "Linux System Administration", "Docker", "Git", "Groq API", "IoT"],
-    },
-  ];
-
   return (
     <section id="skills" ref={containerRef} className="py-48 w-full bg-[#0C0D12] border-t border-white/5 relative">
       <div className="max-w-6xl mx-auto px-6">
@@ -106,13 +88,13 @@ export default function Skills() {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {skillCategories.map((category, idx) => (
+          {SKILL_CATEGORIES.map((category, idx) => (
             <div
               key={idx}
               ref={(el) => {
                 itemsRef.current[idx] = el;
               }}
-              className="gpu-accel group bg-[#0F111A] border border-white/5 rounded-[1.5rem] p-8 hover:border-[#D9A15C]/40 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(217,161,92,0.1)] shadow-md cursor-default"
+              className="group bg-[#0F111A] border border-white/5 rounded-[1.5rem] p-8 hover:border-[#D9A15C]/40 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(217,161,92,0.1)] shadow-md cursor-default"
             >
               <h3 className="text-lg md:text-xl font-bold font-heading text-[#EDEDF2] mb-6 border-l-2 border-[#D9A15C]/60 pl-3 tracking-[0.03em] uppercase transition-transform duration-500 group-hover:translate-x-1">
                 <span className="spider-glitch" data-text={category.title}>{category.title}</span>
@@ -131,3 +113,5 @@ export default function Skills() {
     </section>
   );
 }
+
+export default memo(Skills);

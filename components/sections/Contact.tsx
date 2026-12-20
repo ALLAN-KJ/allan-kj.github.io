@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import AnimatedButton from "../AnimatedButton";
 
-export default function Contact() {
+function Contact() {
   const containerRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
 
@@ -15,7 +15,7 @@ export default function Contact() {
 
     if (!containerRef.current || !bgRef.current) return;
 
-    const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia(containerRef);
 
     // Desktop parallax only
     mm.add("(min-width: 768px)", () => {
@@ -127,3 +127,5 @@ export default function Contact() {
     </section>
   );
 }
+
+export default memo(Contact);

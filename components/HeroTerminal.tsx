@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 
 interface TerminalEntry {
   id: string;
@@ -71,7 +71,39 @@ LinkedIn: linkedin.com/in/allan-k-j-21389838a`,
 Direct link: /resume.pdf`,
 };
 
-export default function HeroTerminal() {
+const URL_SPLIT_REGEX = /(https?:\/\/[^\s]+)/g;
+const URL_TEST_REGEX = /^https?:\/\/[^\s]+$/;
+const WELCOME_TEXT = "Welcome to allan@portfolio\nType `help` to see available commands.";
+
+function renderTextWithLinks(text: string) {
+  const lines = text.split("\n");
+  return lines.map((line, i) => {
+    const parts = line.split(URL_SPLIT_REGEX);
+    return (
+      <div key={i} className="min-h-[1.4em] whitespace-pre-wrap text-left">
+        {parts.map((part, j) => {
+          if (URL_TEST_REGEX.test(part)) {
+            return (
+              <a
+                key={j}
+                href={part}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#60A5FA] transition-colors"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {part}
+              </a>
+            );
+          }
+          return part;
+        })}
+      </div>
+    );
+  });
+}
+
+function HeroTerminal() {
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
   const [welcomeText, setWelcomeText] = useState("");
 
@@ -84,18 +116,23 @@ export default function HeroTerminal() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const fullText = "Welcome to allan@portfolio\nType `help` to see available commands.";
     let cancelled = false;
-    const typeWelcome = async () => {
-      for (let i = 1; i <= fullText.length; i++) {
-        if (cancelled) return;
-        await new Promise<void>((r) => setTimeout(r, 28));
-        if (!cancelled) setWelcomeText(fullText.slice(0, i));
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+    let i = 1;
+
+    const step = () => {
+      if (cancelled) return;
+      setWelcomeText(WELCOME_TEXT.slice(0, i));
+      if (i < WELCOME_TEXT.length) {
+        i += 1;
+        timerId = setTimeout(step, 28);
       }
     };
-    typeWelcome();
+    timerId = setTimeout(step, 28);
+
     return () => {
       cancelled = true;
+      clearTimeout(timerId);
     };
   }, []);
 
@@ -111,11 +148,11 @@ export default function HeroTerminal() {
     }
   }, [entries]);
 
-  const handleTerminalClick = (e: React.MouseEvent) => {
+  const handleTerminalClick = useCallback((e: React.MouseEvent) => {
     if ((e.target as HTMLElement).tagName.toLowerCase() !== "a") {
       inputRef.current?.focus();
     }
-  };
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -202,36 +239,6 @@ export default function HeroTerminal() {
     }
   };
 
-  const renderTextWithLinks = (text: string) => {
-    const lines = text.split("\n");
-    return lines.map((line, i) => {
-      const urlRegex = /(https?:\/\/[^\s]+)/g;
-      const parts = line.split(urlRegex);
-
-      return (
-        <div key={i} className="min-h-[1.4em] whitespace-pre-wrap text-left">
-          {parts.map((part, j) => {
-            if (part.match(urlRegex)) {
-              return (
-                <a
-                  key={j}
-                  href={part}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline hover:text-[#60A5FA] transition-colors"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {part}
-                </a>
-              );
-            }
-            return part;
-          })}
-        </div>
-      );
-    });
-  };
-
   return (
     <div
       data-no-invert
@@ -287,6 +294,9 @@ export default function HeroTerminal() {
           <span className="text-[#22C55E] select-none font-bold">➜</span>
           <span className="text-[#60A5FA] select-none">~</span>
           <input
+            id="terminal-input"
+            name="terminal-input"
+            aria-label="Terminal input"
             ref={inputRef}
             type="text"
             value={inputVal}
@@ -303,3 +313,5 @@ export default function HeroTerminal() {
     </div>
   );
 }
+
+export default memo(HeroTerminal);

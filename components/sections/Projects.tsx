@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
 import AnimatedButton from "../AnimatedButton";
 import { FEATURED_PROJECTS } from "@/lib/aeo-data";
 
-export default function Projects() {
+function Projects() {
   const containerRef = useRef<HTMLDivElement>(null);
   const pinWrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -62,12 +62,12 @@ export default function Projects() {
           }
         }
 
-        const cards = track.querySelectorAll(".project-card");
+        const cardList = Array.from(track.querySelectorAll(".project-card")) as HTMLElement[];
         if (isReduced) {
-          gsap.set(cards, { opacity: 1, y: 0, scale: 1 });
+          gsap.set(cardList, { opacity: 1, y: 0, scale: 1 });
         } else {
           gsap.fromTo(
-            cards,
+            cardList,
             { y: 40, opacity: 0, scale: 0.95 },
             {
               y: 0,
@@ -85,12 +85,15 @@ export default function Projects() {
           );
         }
 
+        const setProgress = progressBarRef.current
+          ? gsap.quickSetter(progressBarRef.current, "scaleX")
+          : null;
+
         const getScrollAmount = () => {
-          const cardList = track.querySelectorAll(".project-card");
           if (cardList.length > 0) {
-            const lastCard = cardList[cardList.length - 1] as HTMLElement;
-            const firstCard = cardList[0] as HTMLElement;
-            const totalDistance = (lastCard.offsetLeft + lastCard.offsetWidth) - firstCard.offsetLeft;
+            const lastCard = cardList[cardList.length - 1];
+            const firstCard = cardList[0];
+            const totalDistance = lastCard.offsetLeft + lastCard.offsetWidth - firstCard.offsetLeft;
             const endPadding = window.innerWidth < 768 ? 24 : 80;
             return Math.max(0, totalDistance - window.innerWidth + endPadding + firstCard.offsetLeft);
           }
@@ -109,9 +112,7 @@ export default function Projects() {
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              if (progressBarRef.current) {
-                progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-              }
+              setProgress?.(self.progress);
             },
           },
         });
@@ -166,7 +167,7 @@ export default function Projects() {
             <div className="w-24 md:w-36 h-[2px] bg-white/10 rounded-full overflow-hidden">
               <div
                 ref={progressBarRef}
-                className="w-full h-full bg-[#D9A15C] origin-left transform scale-x-0 transition-transform duration-75"
+                className="w-full h-full bg-[#D9A15C] origin-left transform scale-x-0"
               />
             </div>
           </div>
@@ -184,7 +185,7 @@ export default function Projects() {
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="project-card gpu-accel group flex-shrink-0 w-[82vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] md:max-w-none h-[450px] md:h-[480px] bg-[#0F111A] border border-[#D9A15C]/15 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/50 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden backdrop-blur-sm will-change-transform"
+              className="project-card group flex-shrink-0 w-[82vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] md:max-w-none h-[450px] md:h-[480px] bg-[#0F111A] border border-[#D9A15C]/15 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/50 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden"
             >
               <div>
                 {/* Card Header: Category Tag */}
@@ -248,7 +249,7 @@ export default function Projects() {
 
           {/* Concluding Card: Explore More on GitHub & Contact */}
           <div
-            className="project-card gpu-accel group flex-shrink-0 w-[82vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] md:max-w-none h-[450px] md:h-[480px] bg-[#0F111A] border border-[#D9A15C]/25 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/60 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden backdrop-blur-sm will-change-transform"
+            className="project-card group flex-shrink-0 w-[82vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] md:max-w-none h-[450px] md:h-[480px] bg-[#0F111A] border border-[#D9A15C]/25 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/60 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden"
           >
             <div>
               {/* Card Header: Category Tag & GitHub SVG Link */}
@@ -305,3 +306,5 @@ export default function Projects() {
     </section>
   );
 }
+
+export default memo(Projects);

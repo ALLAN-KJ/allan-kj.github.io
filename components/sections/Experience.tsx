@@ -1,11 +1,39 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SplitType from "split-type";
+import type SplitType from "split-type";
+import { createHeadingReveal } from "@/lib/scroll-reveal";
 
-export default function Experience() {
+const EXPERIENCES = [
+  {
+    company: "ZF Group (ZF Friedrichshafen AG)",
+    role: "IT Security & Networking Intern",
+    date: "June 2 – July 3, 2026",
+    location: "In-Person | Coimbatore, India",
+    description:
+      "Worked with the IT security and operations team at a global automotive technology company. Learned basic cybersecurity concepts and core networking topics, including subnetting, routers and switches, and DNS.",
+  },
+  {
+    company: "Conesta Forge (powered by Fludigo)",
+    role: "5-Day AI Build Sprint",
+    date: "June 21 – 26, 2026",
+    location: "Remote",
+    description:
+      "Built and shipped 'Tool Finder' solo, from blank idea to live product in five days under a hard deadline. Finished with a Forge Score of 1,391, placing #33 on the program leaderboard.",
+  },
+  {
+    company: "Qaroo",
+    role: "Software Intern",
+    date: "June 1 – 20, 2026",
+    location: "Remote",
+    description:
+      "Completed a three-week internship covering the fundamentals of full-stack development and API integration for student platforms.",
+  },
+];
+
+function Experience() {
   const containerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -76,26 +104,7 @@ export default function Experience() {
             }
           });
 
-          headingSplit = new SplitType(".experience-heading", { types: "chars" });
-          if (headingSplit.chars) {
-            gsap.fromTo(
-              headingSplit.chars,
-              { y: 60, opacity: 0, scale: 0.75 },
-              {
-                y: 0,
-                opacity: 1,
-                scale: 1,
-                stagger: 0.04,
-                ease: "back.out(1.8)",
-                duration: 0.75,
-                scrollTrigger: {
-                  trigger: ".experience-heading",
-                  start: "top 85%",
-                  once: true,
-                },
-              }
-            );
-          }
+          headingSplit = createHeadingReveal(".experience-heading");
         }
 
         return () => {
@@ -109,30 +118,6 @@ export default function Experience() {
     };
   }, []);
 
-  const experiences = [
-    {
-      company: "ZF Group (ZF Friedrichshafen AG)",
-      role: "IT Security & Networking Intern",
-      date: "June 2 – July 3, 2026",
-      location: "In-Person | Coimbatore, India",
-      description: "Worked with the IT security and operations team at a global automotive technology company. Learned basic cybersecurity concepts and core networking topics, including subnetting, routers and switches, and DNS."
-    },
-    {
-      company: "Conesta Forge (powered by Fludigo)",
-      role: "5-Day AI Build Sprint",
-      date: "June 21 – 26, 2026",
-      location: "Remote",
-      description: "Built and shipped 'Tool Finder' solo, from blank idea to live product in five days under a hard deadline. Finished with a Forge Score of 1,391, placing #33 on the program leaderboard."
-    },
-    {
-      company: "Qaroo",
-      role: "Software Intern",
-      date: "June 1 – 20, 2026",
-      location: "Remote",
-      description: "Completed a three-week internship covering the fundamentals of full-stack development and API integration for student platforms."
-    },
-  ];
-
   return (
     <section id="experience" ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 relative z-10">
@@ -144,13 +129,13 @@ export default function Experience() {
         </h2>
 
         <div className="relative border-l-2 border-primary/20 ml-4 md:ml-12">
-          {experiences.map((exp, idx) => (
+          {EXPERIENCES.map((exp, idx) => (
             <div
               key={idx}
               ref={(el) => {
                 itemsRef.current[idx] = el;
               }}
-              className="gpu-accel mb-24 relative pl-10 md:pl-16 group"
+              className="mb-24 relative pl-10 md:pl-16 group"
             >
               <div className="timeline-dot absolute -left-[11px] top-2 w-4 h-4 rounded-full border-2 border-[#D9A15C]/60 bg-[#0A0B0F] z-10 transition-all duration-500 group-hover:border-[#D9A15C] group-hover:bg-[#D9A15C]/20" />
 
@@ -158,7 +143,7 @@ export default function Experience() {
                 <p className="text-[#D9A15C] font-medium tracking-[0.12em] uppercase text-xs mb-4">
                   {exp.date}
                 </p>
-                <h3 
+                <h3
                   className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-3 tracking-[-0.02em]"
                   data-text={exp.company}
                 >
@@ -176,3 +161,5 @@ export default function Experience() {
     </section>
   );
 }
+
+export default memo(Experience);

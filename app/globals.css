@@ -68,9 +68,7 @@ html.light [data-no-invert] {
   }
 
   .gpu-accel {
-    transform: translateZ(0);
     backface-visibility: hidden;
-    will-change: transform, opacity;
   }
 
   .mask-edges {
@@ -170,13 +168,7 @@ html.light [data-no-invert] {
     animation: miles-glitch-base 0.25s steps(2, end) forwards;
   }
 
-  /* 60 FPS GPU Acceleration Utilities */
-  .gpu-accel {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    perspective: 1000px;
-    will-change: transform;
-  }
+  /* Note: apply will-change-transform only on actively animated/pinned layers */
 }
 
 @keyframes miles-glitch-cyan {
