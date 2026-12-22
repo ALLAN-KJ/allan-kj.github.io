@@ -109,6 +109,7 @@ const websiteJsonLd = {
   name: "ALLAN K.J",
   alternateName: ["Allan K.J", "Allan K J"],
   url: "https://allan-kj.github.io/",
+  inLanguage: "en",
   publisher: {
     "@id": PERSON_ID,
   },
@@ -122,7 +123,7 @@ const profilePageJsonLd = {
   "@type": "ProfilePage",
   "@id": "https://allan-kj.github.io/#profilepage",
   url: "https://allan-kj.github.io/",
-  dateModified: "2026-12-14",
+  dateModified: "2026-12-22",
   mainEntity: {
     "@type": "Person",
     "@id": PERSON_ID,
@@ -286,6 +287,7 @@ const projectsItemListJsonLd = {
         : project.title,
       description: project.description,
       url: project.link ?? project.github ?? "https://allan-kj.github.io/",
+      ...(project.link && project.github ? { sameAs: project.github } : {}),
       author: {
         "@id": PERSON_ID,
       },

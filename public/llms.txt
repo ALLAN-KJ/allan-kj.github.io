@@ -1,8 +1,16 @@
-# Allan K J — Cybersecurity Student & Developer
+# ALLAN K.J — Cybersecurity Student & Developer
 
-Also known as: Allan K.J, Allan K. J, Allan KJ, ALLAN-KJ
+Also known as: Allan K.J, Allan K. J, Allan KJ, Allan K J, ALLAN-KJ
 
-> Allan K J (Allan K.J) is a second-year B.Tech Computer Science and Engineering (CSE — Cybersecurity) undergraduate student at Karunya Institute of Technology and Sciences (Karunya University), Coimbatore, India (Expected May 2029, CGPA: 7.06 / 10), former IT Security & Networking Intern at ZF Group (ZF Friedrichshafen AG), and a full-stack, AI, and 3D web developer.
+> ALLAN K.J (Allan K.J) is a second-year B.Tech Computer Science and Engineering (CSE — Cybersecurity) undergraduate student at Karunya Institute of Technology and Sciences (Karunya University), Coimbatore, India (Expected May 2029, CGPA: 7.06 / 10), former IT Security & Networking Intern at ZF Group (ZF Friedrichshafen AG), and a full-stack, AI, and 3D web developer.
+
+## Key Facts
+
+- ALLAN K.J studies B.Tech Computer Science and Engineering (Cybersecurity) at Karunya Institute of Technology and Sciences, Coimbatore, India.
+- ALLAN K.J interned as an IT Security & Networking Intern at ZF Group (ZF Friedrichshafen AG) in June–July 2026.
+- ALLAN K.J built IPsec Sentinel for Smart India Hackathon (SIH) 2026 (Problem Statement 26160).
+- ALLAN K.J built Tool Finder solo during the Conesta Forge 5-Day AI Build Sprint (Forge Score: 1,391, #33 on the leaderboard).
+- ALLAN K.J holds Google Cloud Certified — Generative AI Leader, Red Hat RH124 v10, Oracle Java Foundations (1Z0-811), IBM AI Fundamentals, Cisco Introduction to IoT, and NPTEL Elite (Privacy and Security in Online Social Media).
 
 ## Education
 
