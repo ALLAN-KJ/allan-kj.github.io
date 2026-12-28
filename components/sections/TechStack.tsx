@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useRef, useSyncExternalStore } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type SplitType from "split-type";
@@ -27,6 +27,23 @@ function TechStack() {
     getReducedMotionServerSnapshot
   );
   const containerRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    // Pause CSS marquee animations whenever off-screen to avoid wasting GPU frames during scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsVisible(entries[0]?.isIntersecting ?? false);
+      },
+      { rootMargin: "200px 0px" }
+    );
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -48,9 +65,10 @@ function TechStack() {
 
   const row1Items = reducedMotion ? TECH_ROW_1 : TECH_ROW_1_LOOP;
   const row2Items = reducedMotion ? TECH_ROW_2 : TECH_ROW_2_LOOP;
+  const playState = isVisible ? "running" : "paused";
 
   return (
-    <section ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-hidden border-t border-white/5">
+    <section ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-x-clip border-t border-white/5 [contain:layout_style]">
       <div className="max-w-7xl mx-auto px-6 mb-20 text-center md:text-left">
         <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9]">
           <span className="sr-only">Tech Stack &amp; Tools.</span>
@@ -64,9 +82,22 @@ function TechStack() {
         </h2>
       </div>
 
-      <div className="relative w-full flex flex-col gap-6 select-none overflow-hidden mask-edges pb-10">
+      {/* Pure compositor fade overlays instead of alpha mask-image over moving rows */}
+      <div className="relative w-full flex flex-col gap-6 select-none overflow-hidden pb-10 [contain:layout_style_paint]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[10%] z-10 bg-gradient-to-r from-[#0A0B0F] to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-[10%] z-10 bg-gradient-to-l from-[#0A0B0F] to-transparent"
+        />
+
         {/* Row 1: Left to right */}
-        <div className={`flex gap-6 w-max ${reducedMotion ? "flex-wrap justify-center w-full px-6" : "animate-marquee pause-on-hover will-change-transform"}`}>
+        <div
+          style={reducedMotion ? undefined : { animationPlayState: playState }}
+          className={`flex gap-6 w-max ${reducedMotion ? "flex-wrap justify-center w-full px-6" : "animate-marquee pause-on-hover will-change-transform"}`}
+        >
           {row1Items.map((tech, idx) => (
             <div
               key={`row1-${idx}`}
@@ -78,7 +109,10 @@ function TechStack() {
         </div>
 
         {/* Row 2: Right to left */}
-        <div className={`flex gap-6 w-max ${reducedMotion ? "flex-wrap justify-center w-full px-6 mt-4" : "animate-marquee-reverse pause-on-hover will-change-transform"}`}>
+        <div
+          style={reducedMotion ? undefined : { animationPlayState: playState }}
+          className={`flex gap-6 w-max ${reducedMotion ? "flex-wrap justify-center w-full px-6 mt-4" : "animate-marquee-reverse pause-on-hover will-change-transform"}`}
+        >
           {row2Items.map((tech, idx) => (
             <div
               key={`row2-${idx}`}

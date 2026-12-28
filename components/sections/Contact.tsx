@@ -24,6 +24,7 @@ function Contact() {
         { y: "-30%" },
         {
           y: "30%",
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: containerRef.current,
@@ -60,11 +61,11 @@ function Contact() {
   }, []);
 
   return (
-    <section id="contact" ref={containerRef} className="relative min-h-[100vh] flex flex-col items-center justify-center py-40 overflow-hidden border-t border-white/5 bg-[#0C0D12]">
+    <section id="contact" ref={containerRef} className="relative min-h-[100vh] flex flex-col items-center justify-center py-40 overflow-hidden border-t border-white/5 bg-[#0C0D12] [contain:layout_style_paint]">
       {/* Parallax Background */}
       <div 
         ref={bgRef}
-        className="absolute inset-[-30%] z-0 bg-[radial-gradient(ellipse_at_center,rgba(217,161,92,0.05)_0%,rgba(10,11,15,1)_65%)] md:block pointer-events-none"
+        className="absolute inset-[-30%] z-0 bg-[radial-gradient(ellipse_at_center,rgba(217,161,92,0.05)_0%,rgba(10,11,15,1)_65%)] md:block pointer-events-none will-change-transform transform-gpu"
       />
 
 

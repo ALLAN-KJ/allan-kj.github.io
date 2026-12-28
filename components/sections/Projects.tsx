@@ -102,13 +102,14 @@ function Projects() {
 
         const horizontalScroll = gsap.to(track, {
           x: () => -getScrollAmount(),
+          force3D: true,
           ease: "none",
           scrollTrigger: {
             trigger: pinWrapper,
             start: "top top",
             end: () => `+=${Math.max(window.innerHeight * 1.3, getScrollAmount() * 1.15)}`,
             pin: true,
-            scrub: isReduced ? false : 0.5,
+            scrub: isReduced ? false : true, // 1:1 locked to Lenis smoothing (avoids double-smoothing lag)
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -135,7 +136,7 @@ function Projects() {
     <section
       id="projects"
       ref={containerRef}
-      className="w-full relative bg-[#0C0D12] z-[30] overflow-hidden"
+      className="w-full relative bg-[#0C0D12] z-[30] overflow-x-clip"
     >
       {/* 1. Giant Headline Section: At the top separately, exactly like yesterday */}
       <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-16 md:pt-40 md:pb-24 text-center md:text-left">

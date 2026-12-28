@@ -18,8 +18,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     const lenis = new Lenis({
       autoRaf: false,
-      duration: 0.9,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12, // Frame-rate-independent damping for consistent 60/120/144/240Hz feel
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
@@ -40,13 +39,19 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     // lagSmoothing(0) prevents artificial time dilation or jumps during Lenis RAF chaining
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once layout stabilizes and on debounced resize/orientation changes
+    // Refresh ScrollTrigger once layout stabilizes and on meaningful resize/orientation changes
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastWidth = window.innerWidth;
     const scheduleRefresh = () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         ScrollTrigger.refresh();
       }, 180);
+    };
+    const handleResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      scheduleRefresh();
     };
 
     const refreshTimer = setTimeout(() => {
@@ -54,12 +59,14 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     }, 200);
 
     window.addEventListener("load", scheduleRefresh, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     window.addEventListener("orientationchange", scheduleRefresh, { passive: true });
 
     return () => {
       clearTimeout(refreshTimer);
       clearTimeout(resizeTimer);
       window.removeEventListener("load", scheduleRefresh);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener("orientationchange", scheduleRefresh);
       gsap.ticker.remove(rafHandler);
       (window as unknown as { lenis?: Lenis }).lenis = undefined;

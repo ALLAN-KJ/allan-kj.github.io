@@ -24,14 +24,16 @@ const COMPETITIONS = [
   {
     title: "Hacknex Hackathon",
     date: "2026",
-    events: ["Hackathon Challenge"],
-    description: "Participated.",
+    events: ["Hackathon Challenge", "ProofAnalyst"],
+    description:
+      "Built ProofAnalyst — an AI CSV data scanner and pandas sandbox using Gemini 2.0 Flash, FastAPI, and React to flag data issues and verify answers.",
   },
   {
     title: "Aurelion Hackathon",
-    date: "2026",
-    events: ["24-Hour Hackathon"],
-    description: "Participated as part of a small team in a 24-hour hackathon.",
+    date: "Feb 2026",
+    events: ["24-Hour Hackathon", "Cognitive Echo Sentinel"],
+    description:
+      "Built The \"Cognitive Echo\" Sentinel in 24 hours — a voice analyzer prototype (HTML/CSS/JS, Python, ElevenLabs API) screening speech markers for early Alzheimer's and Parkinson's indicators. Role: Frontend Developer & Research Contributor.",
   },
 ];
 

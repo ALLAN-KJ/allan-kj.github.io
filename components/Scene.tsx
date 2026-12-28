@@ -219,7 +219,7 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
         </mesh>
 
         {/* Photo with Interactive Ripple Shader */}
-        <mesh 
+        <mesh
           position={[1.0, 0, 0.001]}
           onPointerOver={() => setHovered(true)}
           onPointerOut={() => setHovered(false)}
@@ -231,9 +231,9 @@ function IDCard({ isMobile = false }: { isMobile?: boolean }) {
         >
           <planeGeometry args={[0.8, 1.0]} />
           {/* @ts-expect-error custom shader material registered via extend() */}
-          <rippleShaderMaterial 
-            ref={materialRef} 
-            uTexture={photoTexture} 
+          <rippleShaderMaterial
+            ref={materialRef}
+            uTexture={photoTexture}
             uTextureBw={photoTextureBw}
             toneMapped={false}
           />
@@ -349,12 +349,12 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
       gsap.set(scrollGroupRef.current!.scale, { x: initialScale, y: initialScale, z: initialScale });
       gsap.set(scrollGroupRef.current!.rotation, { x: 0, y: 0, z: 0 });
       // 25% higher resting Y (desktop 0.5->1.0, mobile 1.875->2.375)
-      gsap.set(scrollGroupRef.current!.position, { 
-        x: window.innerWidth < 768 ? 0 : 2, 
-        y: window.innerWidth < 768 ? 2.375 : 1.0, 
-        z: 0 
+      gsap.set(scrollGroupRef.current!.position, {
+        x: window.innerWidth < 768 ? 0 : 2,
+        y: window.innerWidth < 768 ? 2.375 : 1.0,
+        z: 0
       });
-      
+
       gsap.set(pivotGroupRef.current!.position, { x: 0, y: 0, z: 0 }); // Rest position
       gsap.set(pivotGroupRef.current!.rotation, { x: 0, y: 0, z: 0 }); // Rest rotation
 
@@ -365,7 +365,7 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
           { y: 6 },
           { y: 0, duration: 1.2, ease: "power2.out", delay: 0.5, onUpdate: () => invalidate() }
         );
-        
+
         // Pendulum Swing (Rotational oscillation decaying to stop)
         gsap.fromTo(
           entryGroupRef.current!.rotation,
@@ -402,7 +402,7 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
         isMobile: "(max-width: 767px)"
       }, (context) => {
         const { isDesktop } = context.conditions as { isDesktop: boolean };
-        
+
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: "#hero",
@@ -433,18 +433,18 @@ function SceneContent({ isMobile }: { isMobile: boolean }) {
             z: -1,
             ease: "none",
           }, 0)
-          .to(scrollGroupRef.current!.scale, {
-            x: endScale,
-            y: endScale,
-            z: endScale,
-            ease: "none",
-          }, 0)
-          .to(scrollGroupRef.current!.rotation, {
-            x: Math.PI / 12,
-            y: Math.PI, // Flip exactly to the back face
-            z: -Math.PI / 24,
-            ease: "none",
-          }, 0);
+            .to(scrollGroupRef.current!.scale, {
+              x: endScale,
+              y: endScale,
+              z: endScale,
+              ease: "none",
+            }, 0)
+            .to(scrollGroupRef.current!.rotation, {
+              x: Math.PI / 12,
+              y: Math.PI, // Flip exactly to the back face
+              z: -Math.PI / 24,
+              ease: "none",
+            }, 0);
         } else if (!prefersReducedMotion) {
           // On mobile, stay centered but do the Y flip to show the back face
           tl.to(scrollGroupRef.current!.position, { y: 1.875 }, 0) // Higher baseline for mobile

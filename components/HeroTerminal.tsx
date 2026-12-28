@@ -39,8 +39,10 @@ Tools/Sec : Cybersecurity, Linux SysAdmin, Docker, Git, Groq API, IoT`,
   projects: `1. SIH 2026 (IPsec Sentinel, PS 26160) -> https://sih-2026-frontend-eight.vercel.app
 2. Interactive Portfolio -> https://allan-kj.github.io/ (This Site)
 3. Student LMS Platform  -> https://student-lms-vds8.onrender.com/
-4. GHOST Voice Assistant -> Desktop AI assistant for WhatsApp & browser automation
-5. 3D Education Website  -> Interactive book-geometry learning platform`,
+4. ProofAnalyst (Hacknex)-> https://github.com/ALLAN-KJ/HACKNEX (AI CSV scanner & pandas sandbox)
+5. Cognitive Echo        -> 24-hr voice analyzer prototype (Aurelion Hackathon, ElevenLabs API)
+6. GHOST Voice Assistant -> Desktop AI assistant for WhatsApp & browser automation
+7. 3D Education Website  -> Interactive book-geometry learning platform`,
 
   education: `B.Tech — Computer Science & Engineering (Specialisation: Cybersecurity)
 Karunya Institute of Technology and Sciences, Coimbatore, India
@@ -60,8 +62,8 @@ Workshops:
 
   competitions: `1. Smart India Hackathon (SIH) 2026 — PS 26160: Built & deployed IPsec Sentinel (AI-powered IPsec VPN analyzer with XGBoost & PQC scoring)
 2. Mindkraft 2026 — Hashes over Roses 3.0, Crypto Crime 2.0, IoT Inferno
-3. Hacknex Hackathon 2026 (Participated)
-4. Aurelion Hackathon 2026 (Participated)`,
+3. Hacknex Hackathon 2026 — Built ProofAnalyst (AI CSV scanner & pandas sandbox with Gemini 2.0 Flash, FastAPI & React)
+4. Aurelion Hackathon (Feb 2026) — Built The "Cognitive Echo" Sentinel (24-hr voice analyzer prototype with HTML/CSS/JS, Python & ElevenLabs API)`,
 
   contact: `Email   : allan22kj@gmail.com
 GitHub  : github.com/ALLAN-KJ

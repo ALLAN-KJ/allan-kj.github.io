@@ -38,6 +38,23 @@ export const FEATURED_PROJECTS: ProjectData[] = [
     buttonText: "View Live",
   },
   {
+    title: "ProofAnalyst",
+    category: "Hacknex Hackathon • AI / Data",
+    description:
+      "AI CSV data scanner and analysis sandbox using Gemini 2.0 Flash, FastAPI, and pandas to flag data issues and verify answers.",
+    github: "https://github.com/ALLAN-KJ/HACKNEX",
+    link: "https://github.com/ALLAN-KJ/HACKNEX",
+    buttonText: "View Code",
+  },
+  {
+    title: "Cognitive Echo Sentinel",
+    category: "Aurelion Hackathon • AI / Health",
+    description:
+      "24-hour proof-of-concept voice analyzer using HTML/CSS/JS, Python, and ElevenLabs API to screen for early Alzheimer's and Parkinson's speech markers.",
+    link: null,
+    buttonText: "Prototype",
+  },
+  {
     title: "GHOST",
     category: "AI Voice Assistant",
     description:

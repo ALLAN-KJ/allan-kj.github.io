@@ -30,9 +30,8 @@ export default function CustomCursor() {
         if ((e.target as HTMLElement | null)?.closest(INTERACTIVE_SELECTORS)) {
           gsap.to(cursor, {
             scale: 2,
-            backgroundColor: "transparent",
-            border: "1px solid #D9A15C",
-            duration: 0.3,
+            backgroundColor: "rgba(217, 161, 92, 0.12)",
+            duration: 0.25,
             ease: "power3.out",
             overwrite: "auto",
           });
@@ -44,8 +43,7 @@ export default function CustomCursor() {
           gsap.to(cursor, {
             scale: 1,
             backgroundColor: "#D9A15C",
-            border: "0px solid #D9A15C",
-            duration: 0.3,
+            duration: 0.25,
             ease: "power3.out",
             overwrite: "auto",
           });
@@ -69,8 +67,8 @@ export default function CustomCursor() {
   return (
     <div
       ref={cursorRef}
-      className="fixed top-0 left-0 w-4 h-4 rounded-full bg-primary pointer-events-none z-[9999] mix-blend-difference hidden md:block will-change-transform"
-      style={{ transform: "translate(-50%, -50%)" }}
+      aria-hidden="true"
+      className="fixed top-0 left-0 w-4 h-4 rounded-full border border-[#D9A15C] bg-[#D9A15C] pointer-events-none z-[9999] hidden md:block will-change-transform"
     />
   );
 }

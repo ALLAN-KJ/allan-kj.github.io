@@ -320,7 +320,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectsItemListJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
+      <body className="min-h-full flex flex-col font-sans overflow-x-clip">
         <CustomCursor />
         <SmoothScroll>
           {children}

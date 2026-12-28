@@ -95,7 +95,7 @@ export default function Home() {
     <>
       <Preloader />
       
-      <main id="main-scroll-container" className="relative bg-[#0A0B0F] overflow-x-hidden selection:bg-[#D9A15C]/30 text-[#EDEDF2]">
+      <main id="main-scroll-container" className="relative bg-[#0A0B0F] overflow-x-clip selection:bg-[#D9A15C]/30 text-[#EDEDF2]">
         <Header />
 
         <div className="relative z-10 w-full">
@@ -106,7 +106,7 @@ export default function Home() {
               ref={heroContentRef}
               className="flex flex-col items-center md:items-start justify-center w-full md:w-1/2 opacity-0 translate-y-8 pointer-events-none relative z-10"
             >
-              <h1 className="text-5xl font-black font-heading tracking-[-0.04em] text-[#EDEDF2] md:text-7xl xl:text-8xl 2xl:text-9xl drop-shadow-[0_0_20px_rgba(217,161,92,0.15)] pointer-events-auto leading-[0.95] whitespace-nowrap cursor-pointer">
+              <h1 className="text-5xl font-black font-heading tracking-[-0.04em] text-[#EDEDF2] md:text-7xl xl:text-8xl 2xl:text-9xl [text-shadow:0_0_20px_rgba(217,161,92,0.15)] pointer-events-auto leading-[0.95] whitespace-nowrap cursor-pointer">
                 <span className="sr-only">ALLAN K.J</span>
                 <span aria-hidden="true" className="hero-title spider-glitch" data-text="Allan K.J">
                   Allan K.J
