@@ -70,7 +70,7 @@ function Contact() {
 
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-6 text-center">
-        <h2 className="group text-[clamp(2.5rem,8vw,5rem)] md:text-[8rem] font-black font-heading text-[#EDEDF2] mb-8 tracking-[-0.04em] leading-[0.92] cursor-pointer">
+        <h2 className="group text-[clamp(2.5rem,8vw,5rem)] md:text-[8rem] font-black font-heading text-[#EDEDF2] mb-12 md:mb-14 tracking-[-0.04em] leading-[0.92] cursor-pointer">
           <span className="sr-only">Let&apos;s Connect.</span>
           <span aria-hidden="true" className="contact-heading block">
             <span className="spider-glitch block" data-text="Let's">Let&apos;s </span>

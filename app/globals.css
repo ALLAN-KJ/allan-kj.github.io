@@ -126,6 +126,7 @@ html.light [data-no-invert] {
   .glitch-hover::before,
   .glitch-hover::after {
     content: attr(data-text);
+    content: attr(data-text) / "";
     position: absolute;
     top: 0;
     left: 0;

@@ -80,7 +80,7 @@ function Skills() {
   return (
     <section id="skills" ref={containerRef} className="py-48 w-full bg-[#0C0D12] border-t border-white/5 relative">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-20 text-center tracking-[-0.05em] leading-[0.9]">
+        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-28 md:mb-32 text-center tracking-[-0.05em] leading-[0.9]">
           <span className="sr-only">Skills.</span>
           <span aria-hidden="true" className="skills-heading spider-glitch" data-text="Skills.">
             Skills<span className="text-[#D9A15C]">.</span>
@@ -96,7 +96,7 @@ function Skills() {
               }}
               className="group bg-[#0F111A] border border-white/5 rounded-[1.5rem] p-8 hover:border-[#D9A15C]/40 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(217,161,92,0.1)] shadow-md cursor-default"
             >
-              <h3 className="text-lg md:text-xl font-bold font-heading text-[#EDEDF2] mb-6 border-l-2 border-[#D9A15C]/60 pl-3 tracking-[0.03em] uppercase transition-transform duration-500 group-hover:translate-x-1">
+              <h3 className="text-base lg:text-lg font-bold font-heading text-[#EDEDF2] mb-6 border-l-2 border-[#D9A15C]/60 pl-3 tracking-[0.03em] uppercase whitespace-nowrap transition-transform duration-500 group-hover:translate-x-1">
                 <span className="spider-glitch" data-text={category.title}>{category.title}</span>
               </h3>
               <ul className="space-y-3">

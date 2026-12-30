@@ -69,7 +69,7 @@ function TechStack() {
 
   return (
     <section ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-x-clip border-t border-white/5 [contain:layout_style]">
-      <div className="max-w-7xl mx-auto px-6 mb-20 text-center md:text-left">
+      <div className="max-w-7xl mx-auto px-6 mb-28 md:mb-32 text-center">
         <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9]">
           <span className="sr-only">Tech Stack &amp; Tools.</span>
           <span
@@ -101,6 +101,7 @@ function TechStack() {
           {row1Items.map((tech, idx) => (
             <div
               key={`row1-${idx}`}
+              aria-hidden={idx >= TECH_ROW_1.length ? true : undefined}
               className="px-6 py-3 rounded-full border border-white/10 bg-[#0F111A] text-[#9A9AA5] text-sm md:text-base font-medium whitespace-nowrap transition-colors hover:text-[#EDEDF2] hover:border-[#D9A15C]/30"
             >
               {tech}
@@ -116,6 +117,7 @@ function TechStack() {
           {row2Items.map((tech, idx) => (
             <div
               key={`row2-${idx}`}
+              aria-hidden={idx >= TECH_ROW_2.length ? true : undefined}
               className="px-6 py-3 rounded-full border border-white/10 bg-[#0F111A] text-[#9A9AA5] text-sm md:text-base font-medium whitespace-nowrap transition-colors hover:text-[#EDEDF2] hover:border-[#D9A15C]/30"
             >
               {tech}

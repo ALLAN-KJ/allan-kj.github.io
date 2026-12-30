@@ -17,17 +17,6 @@ const LINKS = [
   { name: "Contact", href: "#contact", id: "contact" },
 ];
 
-const SECTION_TARGETS = [
-  { id: "hero", targetId: "hero" },
-  { id: "projects", targetId: "projects" },
-  { id: "experience", targetId: "experience" },
-  { id: "education", targetId: "education" },
-  { id: "education", targetId: "certifications" },
-  { id: "skills", targetId: "skills" },
-  { id: "competitions", targetId: "competitions" },
-  { id: "contact", targetId: "contact" },
-];
-
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState("hero");
@@ -48,7 +37,7 @@ export default function Header() {
 
   const toggleTheme = async (e: React.MouseEvent<HTMLButtonElement>) => {
     const now = Date.now();
-    if (now - lastToggleRef.current < 2000) return;
+    if (now - lastToggleRef.current < 1000) return;
     lastToggleRef.current = now;
 
     const btnRect = e.currentTarget.getBoundingClientRect();
@@ -91,7 +80,7 @@ export default function Header() {
             ],
           },
           {
-            duration: 1300,
+            duration: 1000,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
             pseudoElement: "::view-transition-new(root)",
           }
@@ -106,7 +95,7 @@ export default function Header() {
             ],
           },
           {
-            duration: 1400,
+            duration: 1000,
             easing: "cubic-bezier(0.76, 0.32, 0.29, 0.99)",
             pseudoElement: "::view-transition-new(root)",
           }
@@ -120,7 +109,7 @@ export default function Header() {
             transform: ["scale(1)", "scale(0.99)"],
           },
           {
-            duration: 1400,
+            duration: 1000,
             easing: "ease-in-out",
             pseudoElement: "::view-transition-old(root)",
           }
@@ -132,7 +121,7 @@ export default function Header() {
             transform: ["scale(1.01)", "scale(1)"],
           },
           {
-            duration: 1400,
+            duration: 1000,
             easing: "ease-in-out",
             pseudoElement: "::view-transition-new(root)",
           }
@@ -144,7 +133,7 @@ export default function Header() {
             clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
           },
           {
-            duration: 1500,
+            duration: 1000,
             easing: "cubic-bezier(0.65, 0, 0.35, 1)",
             pseudoElement: "::view-transition-new(root)",
           }
@@ -193,21 +182,42 @@ export default function Header() {
       );
     }
 
-    SECTION_TARGETS.forEach(({ id, targetId }) => {
-      const section = document.getElementById(targetId);
-      if (!section) return;
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: "top center",
-        end: "bottom center",
-        onToggle: (self) => {
-          if (self.isActive) setActiveId(id);
-        },
-      });
-      triggers.push(trigger);
+    // Bulletproof live scroll-spy using IntersectionObserver (immune to GSAP pinSpacing offsets)
+    const sectionIds = ["hero", "projects", "experience", "education", "certifications", "skills", "competitions", "contact"];
+    const targetToNav: Record<string, string> = {
+      hero: "hero",
+      projects: "projects",
+      experience: "experience",
+      education: "education",
+      certifications: "education",
+      skills: "skills",
+      competitions: "competitions",
+      contact: "contact",
+    };
+
+    const visibleMap = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleMap.set(entry.target.id, entry.isIntersecting);
+        });
+        for (const id of sectionIds) {
+          if (visibleMap.get(id)) {
+            setActiveId(targetToNav[id]);
+            return;
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
     });
 
     return () => {
+      io.disconnect();
       triggers.forEach((t) => t.kill());
     };
   }, []);
@@ -294,9 +304,9 @@ export default function Header() {
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Menu"
           >
-            <motion.span animate={isOpen ? { rotate: 45, y: 8, backgroundColor: "var(--primary)" } : { rotate: 0, y: 0, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-transform"></motion.span>
-            <motion.span animate={isOpen ? { opacity: 0 } : { opacity: 1, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-opacity"></motion.span>
-            <motion.span animate={isOpen ? { rotate: -45, y: -8, backgroundColor: "var(--primary)" } : { rotate: 0, y: 0, backgroundColor: "#fff" }} className="w-6 h-0.5 block transition-transform"></motion.span>
+            <motion.span animate={isOpen ? { rotate: 45, y: 8, backgroundColor: "#D9A15C" } : { rotate: 0, y: 0, backgroundColor: "#FFFFFF" }} className="w-6 h-0.5 block transition-transform"></motion.span>
+            <motion.span animate={isOpen ? { opacity: 0 } : { opacity: 1, backgroundColor: "#FFFFFF" }} className="w-6 h-0.5 block transition-opacity"></motion.span>
+            <motion.span animate={isOpen ? { rotate: -45, y: -8, backgroundColor: "#D9A15C" } : { rotate: 0, y: 0, backgroundColor: "#FFFFFF" }} className="w-6 h-0.5 block transition-transform"></motion.span>
           </button>
         </div>
 
@@ -316,7 +326,7 @@ export default function Header() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden"
+            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-4 sm:gap-6 pt-24 pb-8 overflow-y-auto md:hidden"
           >
             {LINKS.map((link) => {
               const isActive = activeId === link.id;

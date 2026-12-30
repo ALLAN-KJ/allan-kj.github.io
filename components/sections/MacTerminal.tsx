@@ -215,6 +215,8 @@ export default function MacTerminal() {
             <span className="text-[#58A6FF] shrink-0">~</span>
             <div className="relative flex-1 flex items-center">
               <input
+                id="mac-terminal-input"
+                name="mac-terminal-input"
                 ref={inputRef}
                 type="text"
                 value={input}

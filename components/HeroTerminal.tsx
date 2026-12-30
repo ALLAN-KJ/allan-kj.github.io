@@ -264,6 +264,7 @@ function HeroTerminal() {
       {/* Body & Output Area */}
       <div
         ref={terminalBodyRef}
+        style={{ colorScheme: "dark" }}
         className={`flex-1 p-4 sm:p-5 text-[#E5E7EB] space-y-3 text-left touch-pan-y overscroll-y-auto! ${
           entries.length > 0 ? "overflow-y-auto" : "overflow-y-hidden"
         }`}

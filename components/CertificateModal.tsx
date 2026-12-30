@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 
 export interface CertificateData {
@@ -49,14 +50,14 @@ export default function CertificateModal({
     };
   }, [certificate, handleKeyDown]);
 
-  if (!certificate) return null;
+  if (!certificate || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={certificate.title}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 animate-fade-in"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 md:p-10 animate-fade-in"
       style={{ willChange: "opacity, transform" }}
     >
       {/* Backdrop */}
@@ -96,7 +97,7 @@ export default function CertificateModal({
         </div>
 
         {/* Certificate Display Area */}
-        <div className="relative flex-1 min-h-[300px] max-h-[64vh] overflow-y-auto bg-[#07080C] flex items-center justify-center p-4 md:p-6 group">
+        <div className="relative flex-1 min-h-[260px] max-h-[64vh] overflow-hidden bg-[#07080C] flex items-center justify-center p-4 md:p-6 group">
           <div className="relative w-full h-full flex items-center justify-center">
             <Image
               src={certificate.image}
@@ -121,13 +122,13 @@ export default function CertificateModal({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 sm:gap-3 shrink-0">
             {certificate.verifyUrl && (
               <a
                 href={certificate.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D9A15C]/15 hover:bg-[#D9A15C]/25 border border-[#D9A15C]/40 text-xs md:text-sm font-medium text-[#D9A15C] transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center text-center gap-2 px-4 py-2 rounded-xl bg-[#D9A15C]/15 hover:bg-[#D9A15C]/25 border border-[#D9A15C]/40 text-xs md:text-sm font-medium text-[#D9A15C] transition-all duration-200 cursor-pointer whitespace-nowrap"
               >
                 <span>Verify Credential</span>
               </a>
@@ -137,20 +138,21 @@ export default function CertificateModal({
               href={certificate.image}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs md:text-sm font-medium text-[#EDEDF2] hover:text-[#D9A15C] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center text-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs md:text-sm font-medium text-[#EDEDF2] hover:text-[#D9A15C] transition-all duration-200 cursor-pointer whitespace-nowrap"
             >
               <span>View Full Resolution</span>
             </a>
 
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-[#ED2024]/10 hover:bg-[#ED2024]/20 border border-[#ED2024]/30 text-xs md:text-sm font-medium text-[#ED2024] transition-all duration-200 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#ED2024]/10 hover:bg-[#ED2024]/20 border border-[#ED2024]/30 text-xs md:text-sm font-medium text-[#ED2024] transition-all duration-200 cursor-pointer whitespace-nowrap"
             >
               Close
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

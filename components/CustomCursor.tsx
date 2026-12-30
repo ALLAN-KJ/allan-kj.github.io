@@ -16,12 +16,18 @@ export default function CustomCursor() {
     if (!cursor) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+      gsap.set(cursor, { xPercent: -50, yPercent: -50, opacity: 0 });
 
+      let visible = false;
       const xTo = gsap.quickTo(cursor, "x", { duration: 0.15, ease: "power3" });
       const yTo = gsap.quickTo(cursor, "y", { duration: 0.15, ease: "power3" });
 
       const moveCursor = (e: MouseEvent) => {
+        if (!visible) {
+          visible = true;
+          gsap.set(cursor, { x: e.clientX, y: e.clientY, opacity: 1 });
+          return;
+        }
         xTo(e.clientX);
         yTo(e.clientY);
       };
@@ -68,7 +74,7 @@ export default function CustomCursor() {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="fixed top-0 left-0 w-4 h-4 rounded-full border border-[#D9A15C] bg-[#D9A15C] pointer-events-none z-[9999] hidden md:block will-change-transform"
+      className="fixed top-0 left-0 w-4 h-4 rounded-full border border-[#D9A15C] bg-[#D9A15C] pointer-events-none z-[9999] hidden md:block will-change-transform opacity-0"
     />
   );
 }
