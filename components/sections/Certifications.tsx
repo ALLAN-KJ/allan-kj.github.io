@@ -239,7 +239,7 @@ function Certifications() {
                         {ws.issuer}
                       </p>
                       <span className="text-[0.65rem] text-[#D9A15C] font-mono tracking-wider opacity-75 group-hover:opacity-100 whitespace-nowrap">
-                        View →
+                        View
                       </span>
                     </div>
                     <h4 className="spider-glitch text-lg md:text-xl font-bold font-heading text-[#EDEDF2] mb-2 tracking-[-0.01em]">

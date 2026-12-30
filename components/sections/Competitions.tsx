@@ -10,28 +10,24 @@ const COMPETITIONS = [
   {
     title: "Smart India Hackathon (SIH) 2026",
     date: "2026",
-    events: ["National Hackathon", "Problem Statement 26160", "IPsec Sentinel"],
     description:
       "Built and deployed IPsec Sentinel for Problem Statement 26160 — an AI-powered IPsec VPN analyzer with XGBoost risk classification, Post-Quantum Cryptography (PQC) readiness scoring, and cryptographic Merkle tree audit trails. Deployed full-stack with a live frontend on Vercel and API backend on Render.",
   },
   {
     title: "Mindkraft 2026",
     date: "27–28 March 2026",
-    events: ["Hashes over Roses 3.0", "Crypto Crime 2.0", "IoT Inferno – The MindKraft Challenge"],
     description:
-      "International Level Techno-Management Fest, Karunya Institute of Technology and Sciences. Took part in three cybersecurity- and IoT-focused events.",
+      "International Level Techno-Management Fest, Karunya Institute of Technology and Sciences. Took part in Hashes over Roses 3.0, Crypto Crime 2.0, and IoT Inferno.",
   },
   {
     title: "Hacknex Hackathon",
     date: "2026",
-    events: ["Hackathon Challenge", "ProofAnalyst"],
     description:
       "Built ProofAnalyst — an AI CSV data scanner and pandas sandbox using Gemini 2.0 Flash, FastAPI, and React to flag data issues and verify answers.",
   },
   {
     title: "Aurelion Hackathon",
     date: "Feb 2026",
-    events: ["24-Hour Hackathon", "Cognitive Echo Sentinel"],
     description:
       "Built The \"Cognitive Echo\" Sentinel in 24 hours — a voice analyzer prototype (HTML/CSS/JS, Python, ElevenLabs API) screening speech markers for early Alzheimer's and Parkinson's indicators. Role: Frontend Developer & Research Contributor.",
   },
@@ -127,23 +123,13 @@ function Competitions() {
                   {comp.date}
                 </p>
                 <h3
-                  className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-5 tracking-[-0.02em]"
+                  className="spider-glitch text-2xl md:text-3xl font-bold font-heading text-[#EDEDF2] mb-4 tracking-[-0.02em]"
                   data-text={comp.title}
                 >
                   {comp.title}
                 </h3>
-                <div className="flex flex-wrap gap-3">
-                  {comp.events.map((event, eIdx) => (
-                    <span
-                      key={eIdx}
-                      className="px-4 py-2 rounded-full bg-white/5 border border-white/8 text-[#EDEDF2] text-xs font-medium tracking-wide group-hover:border-[#D9A15C]/20 transition-colors duration-300"
-                    >
-                      {event}
-                    </span>
-                  ))}
-                </div>
                 {comp.description && (
-                  <p className="mt-5 text-[#9A9AA5] text-sm md:text-base leading-[1.7] font-normal">
+                  <p className="text-[#9A9AA5] text-sm md:text-base leading-[1.7] font-normal">
                     {comp.description}
                   </p>
                 )}
