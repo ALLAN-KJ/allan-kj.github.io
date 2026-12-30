@@ -245,7 +245,7 @@ function HeroTerminal() {
     <div
       data-no-invert
       onClick={handleTerminalClick}
-      className="w-full max-w-[540px] h-[420px] bg-[#0D1017] border border-[#1E232E] rounded-xl shadow-2xl flex flex-col overflow-hidden font-mono text-[12px] sm:text-[13.5px] leading-relaxed text-left cursor-text"
+      className="w-full max-w-[540px] 2xl:max-w-[640px] h-[380px] sm:h-[420px] 2xl:h-[480px] bg-[#0D1017] border border-[#1E232E] rounded-xl shadow-2xl flex flex-col overflow-hidden font-mono text-[12px] sm:text-[13.5px] 2xl:text-[14.5px] leading-relaxed text-left cursor-text"
     >
       {/* Top Title Bar */}
       <div className="bg-[#161922] border-b border-[#1E232E] px-4 py-2.5 flex items-center justify-between select-none">

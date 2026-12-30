@@ -100,7 +100,7 @@ export default function Home() {
 
         <div className="relative z-10 w-full">
           {/* Hero Section - Two column layout with interactive terminal on right */}
-          <section id="hero" ref={heroRef} className="flex min-h-screen flex-col md:flex-row items-center justify-center md:justify-between px-6 md:px-24 text-center md:text-left pointer-events-auto border-b border-transparent relative z-10 bg-transparent pt-28 pb-16 md:py-0 gap-10 md:gap-12">
+          <section id="hero" ref={heroRef} className="flex min-h-screen w-full max-w-[1680px] mx-auto flex-col md:flex-row items-center justify-center md:justify-between px-6 md:px-14 lg:px-20 2xl:px-24 text-center md:text-left pointer-events-auto border-b border-transparent relative z-10 bg-transparent pt-28 pb-16 md:py-0 gap-10 md:gap-12 2xl:gap-16">
             <div
               id="hero-content"
               ref={heroContentRef}

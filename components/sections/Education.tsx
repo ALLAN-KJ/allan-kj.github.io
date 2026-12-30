@@ -103,8 +103,8 @@ function Education() {
 
   return (
     <section id="education" ref={containerRef} className="py-48 w-full bg-[#0C0D12] relative overflow-hidden border-t border-white/5">
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-28 md:mb-32 text-center tracking-[-0.05em] leading-[0.9]">
+      <div className="max-w-6xl 2xl:max-w-[1440px] mx-auto px-6 relative z-10">
+        <h2 className="text-[clamp(2.6rem,9.5vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-28 md:mb-32 text-center tracking-[-0.05em] leading-[0.9] whitespace-nowrap">
           <span className="sr-only">Education.</span>
           <span aria-hidden="true" className="education-heading spider-glitch" data-text="Education.">
             Education<span className="text-[#D9A15C]">.</span>

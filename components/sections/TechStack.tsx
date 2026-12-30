@@ -69,7 +69,7 @@ function TechStack() {
 
   return (
     <section ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-x-clip border-t border-white/5 [contain:layout_style]">
-      <div className="max-w-7xl mx-auto px-6 mb-28 md:mb-32 text-center">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-6 mb-28 md:mb-32 text-center">
         <h2 className="text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9]">
           <span className="sr-only">Tech Stack &amp; Tools.</span>
           <span

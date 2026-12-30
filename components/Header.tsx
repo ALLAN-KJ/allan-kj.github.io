@@ -225,7 +225,7 @@ export default function Header() {
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between px-6 border-b border-primary/20 shadow-lg shadow-black/20"
+        className="fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between px-6 lg:px-10 2xl:px-16 border-b border-primary/20 shadow-lg shadow-black/20"
       >
         <div
           ref={navOverlayRef}

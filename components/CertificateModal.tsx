@@ -104,7 +104,8 @@ export default function CertificateModal({
               alt={certificate.title}
               width={1584}
               height={1224}
-              className="max-h-[60vh] w-auto max-w-full object-contain rounded-lg border border-white/5 shadow-2xl transition-transform duration-300 group-hover:scale-[1.01]"
+              sizes="(max-width: 768px) 95vw, 80vw"
+              className="max-h-[60vh] w-auto h-auto max-w-full object-contain rounded-lg border border-white/5 shadow-2xl transition-transform duration-300 group-hover:scale-[1.01]"
               priority
               quality={95}
             />

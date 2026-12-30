@@ -139,7 +139,7 @@ function Projects() {
       className="w-full relative bg-[#0C0D12] z-[30] overflow-x-clip"
     >
       {/* 1. Giant Headline Section: At the top separately, exactly like yesterday */}
-      <div className="w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-16 md:pt-40 md:pb-24 text-center md:text-left">
+      <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-6 lg:px-8 pt-32 pb-16 md:pt-40 md:pb-24 text-center md:text-left">
         <h2 className="group text-[clamp(4rem,10vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] tracking-[-0.05em] leading-[0.9] cursor-pointer">
           <span className="sr-only">Selected Works.</span>
           <span ref={headingRef} aria-hidden="true" className="projects-heading block">
@@ -160,7 +160,7 @@ function Projects() {
         className="w-full h-screen min-h-screen flex flex-col justify-between relative overflow-hidden pt-24 md:pt-28 pb-6 md:pb-8"
       >
         {/* Top Status & Progress Bar (In-flow flex row, never overlaps cards) */}
-        <div className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-24 z-40 flex items-center justify-between text-xs md:text-sm font-mono tracking-widest text-[#9A9AA5] uppercase select-none pointer-events-none mb-2 md:mb-4">
+        <div className="w-full max-w-7xl 2xl:max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 2xl:px-12 z-40 flex items-center justify-between text-xs md:text-sm font-mono tracking-widest text-[#9A9AA5] uppercase select-none pointer-events-none mb-2 md:mb-4">
           <span className="text-[#EDEDF2] font-semibold tracking-wider">
             Projects
           </span>
@@ -178,15 +178,15 @@ function Projects() {
         <div
           ref={trackRef}
           style={{
-            paddingLeft: "max(1.5rem, calc((100vw - 80rem) / 2 + 2rem))",
-            paddingRight: "max(1.5rem, calc((100vw - 80rem) / 2 + 2rem))",
+            paddingLeft: "clamp(1.5rem, calc((100vw - 88rem) / 2 + 2rem), 10rem)",
+            paddingRight: "clamp(1.5rem, calc((100vw - 88rem) / 2 + 2rem), 10rem)",
           }}
           className="gpu-accel flex items-stretch gap-5 md:gap-8 lg:gap-10 w-max overflow-visible select-none will-change-transform my-auto"
         >
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="project-card group flex-shrink-0 w-[82vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] md:max-w-none h-[450px] md:h-[480px] bg-[#0F111A] border border-[#D9A15C]/15 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/50 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden"
+              className="project-card group flex-shrink-0 w-[84vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] 2xl:w-[520px] md:max-w-none h-[420px] sm:h-[450px] md:h-[480px] 2xl:h-[520px] bg-[#0F111A] border border-[#D9A15C]/15 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/50 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden"
             >
               <div>
                 {/* Title with uniform min-height */}
@@ -243,7 +243,7 @@ function Projects() {
 
           {/* Concluding Card: Explore More on GitHub & Contact */}
           <div
-            className="project-card group flex-shrink-0 w-[82vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] md:max-w-none h-[450px] md:h-[480px] bg-[#0F111A] border border-[#D9A15C]/25 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/60 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden"
+            className="project-card group flex-shrink-0 w-[84vw] max-w-[340px] md:w-[440px] lg:w-[460px] xl:w-[480px] 2xl:w-[520px] md:max-w-none h-[420px] sm:h-[450px] md:h-[480px] 2xl:h-[520px] bg-[#0F111A] border border-[#D9A15C]/25 rounded-[1.75rem] p-6 md:p-8 lg:p-9 flex flex-col justify-between hover:border-[#D9A15C]/60 transition-all duration-300 ease-out md:hover:-translate-y-2 shadow-xl cursor-default relative overflow-hidden"
           >
             <div>
               {/* Title with uniform min-height */}

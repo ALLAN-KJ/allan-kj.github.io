@@ -147,7 +147,7 @@ function Certifications() {
 
   return (
     <section id="certifications" ref={containerRef} className="py-32 w-full bg-[#0A0B0F] overflow-hidden relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto px-4 sm:px-6">
         <h2 className="text-[clamp(2.4rem,9.2vw,10.25rem)] font-black font-heading text-[#EDEDF2] mb-28 md:mb-32 text-center tracking-[-0.05em] leading-[0.9] whitespace-nowrap">
           <span className="sr-only">Certifications.</span>
           <span aria-hidden="true" className="certifications-heading spider-glitch" data-text="Certifications.">

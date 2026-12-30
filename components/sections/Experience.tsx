@@ -120,8 +120,8 @@ function Experience() {
 
   return (
     <section id="experience" ref={containerRef} className="py-48 w-full bg-[#0A0B0F] relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <h2 className="text-[clamp(2.8rem,9.5vw,10.25rem)] font-black font-heading text-[#EDEDF2] mb-28 md:mb-32 text-center tracking-[-0.05em] leading-[0.9] whitespace-nowrap">
+      <div className="max-w-6xl 2xl:max-w-[1440px] mx-auto px-6 relative z-10">
+        <h2 className="text-[clamp(2.4rem,9.5vw,8rem)] md:text-[9rem] lg:text-[12rem] font-black font-heading text-[#EDEDF2] mb-28 md:mb-32 text-center tracking-[-0.05em] leading-[0.9] whitespace-nowrap">
           <span className="sr-only">Experience.</span>
           <span aria-hidden="true" className="experience-heading spider-glitch" data-text="Experience.">
             Experience<span className="text-[#D9A15C]">.</span>
